@@ -33,26 +33,23 @@ EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad 
 
 ---
 
-## 🏗️ Arquitectura Implementada (Trabajo Final)
+## 🏗️ Arquitectura Implementada (Backend)
 
-- **Frontend Web Application (`frontend-angular/`):** Angular 18 (Standalone Components) + TypeScript + Angular Material + Leaflet 1.9 + i18n reactivo (`es_419` / `en_US`) + accesibilidad WCAG 2.1 AA (ARIA, `skip-link`, modo claro/oscuro) + cliente HTTP resiliente conectado al backend en producción.
-- **Landing Page (`frontend/landing/`):** HTML5 semántico, CSS3 moderno, JavaScript ES6+, mapa interactivo de corredores de Lima, comparador multimodal y calculadora de impacto anual.
 - **Backend RESTful API (`backend/`):** Java 21 + Spring Boot 3.3.3 + Spring Security (JWT stateless + RBAC `@PreAuthorize`) + Spring Data JPA / Hibernate + Bean Validation + 34 endpoints documentados en OpenAPI 3.0 / Swagger UI.
 - **Base de Datos (`database/`):** PostgreSQL 16 en producción (Render Managed PostgreSQL) y H2 en memoria para la suite de 102 pruebas automatizadas.
 - **Servicios Externos:** Ruteo geoespacial con **OSRM** (con fallback geodésico Haversine) e inteligencia artificial generativa con **Google Gemini (`gemini-1.5-flash`)** (con fallback heurístico determinista).
+- **Frontend:** Separado en un repositorio independiente desplegado en Vercel.
 
 ---
 
 ## 📁 Estructura del Repositorio
 
 ```text
-frontend-angular/        Aplicación Web SPA completa en Angular 18 + Angular Material + Leaflet (HU01–HU14)
-frontend/landing/        Landing Page pública responsive con i18n (ES/EN), tema claro/oscuro y mapa de Lima
 backend/                 API RESTful en Spring Boot 3.3.3 (Java 21) con 34 endpoints y 102 tests automatizados
 database/                Esquema DDL y scripts SQL para PostgreSQL
 docs/                    Product Backlog priorizado por valor de negocio, tableros de Sprints 1–4 y documentación
 assets/                  Recursos gráficos del informe y diagramas de arquitectura
-render.yaml              Blueprint de infraestructura como código (Backend Docker + Frontend Static + PostgreSQL)
+render.yaml              Blueprint de infraestructura como código (Backend Docker + PostgreSQL)
 ```
 
 ---
@@ -70,19 +67,7 @@ cd backend
 - **Endpoints expuestos:** 34 rutas bajo `/api/v1/*` y `/health` (`Auth`, `Routes`, `Trips`, `Dashboard`, `Gamification`, `Leaderboard`, `Rewards`, `Challenges`, `Admin`, `Health`).
 - **Swagger UI local:** `http://localhost:8080/swagger-ui.html`
 
-### 2. Frontend Web Application (Angular 18)
-
-```bash
-cd frontend-angular
-npm install
-npm start
-# Build de producción:
-npx ng build --base-href /eco-commute/app/
-```
-
-- **Servidor de desarrollo:** `http://localhost:4200/`
-
-### 3. Credenciales de Demostración (1-Clic en la Web App)
+### 2. Credenciales de Demostración
 
 | Rol | Correo | Contraseña | Capacidades |
 | --- | --- | --- | --- |
