@@ -93,3 +93,19 @@ Tablero detallado en [docs/sprint-3-board.md](sprint-3-board.md).
 | T38 | Conducir entrevistas de validación con usuarios de los Segmentos 1 y 2, evaluación heurística y consolidación del Informe de Trabajo Final | Transversal | 6h | Paulo Espinoza | Done |
 
 Tablero detallado en [docs/sprint-4-board.md](sprint-4-board.md).
+
+### 2.1.1.5 Sprint Backlog 5 (Angular Material, Internacionalización Completa ES/EN, Responsive Web Design, Filtros de Bitácora y 62 Specs Frontend)
+
+| Id | Title | User Story | Estimation | Assigned To | Status |
+| --- | --- | --- | --- | --- | --- |
+| T39 | Migrar las 8 pantallas a Angular Material (`mat-card`, `mat-table`, `mat-form-field`, `mat-chip`, `MatDialog`, `MatSnackBar`) con tema verde de marca | Transversal | 8h | Diego Avalos | Done |
+| T40 | Diccionario real `es_419`/`en_US` en `I18nService`, alternancia persistente y traducción completa de pantallas, pie de página y landing | HU01, HU02 | 8h | Diego Avalos, Jeampiero Ramos | Done |
+| T41 | Filtros por medio de transporte y periodo (todos, 7 y 30 días), contador `X de Y`, estado vacío y animación del viaje nuevo en bitácora | HU04, HU05 | 7h | Diego Avalos, Jeampiero Ramos | Done |
+| T42 | Resumen semanal en Mi Impacto (total, mejor día, promedio y días activos), count-up animado en KPIs y gráfico semanal ajustado | HU07 | 5h | Diego Avalos | Done |
+| T43 | Hacer responsive la web app y la landing en móviles, tablets y escritorio (menú hamburguesa y header sin desborde `1021–1320 px`) | Transversal | 7h | Jeampiero Ramos | Done |
+| T44 | Accesibilidad WCAG 2.1 AA: `aria-pressed` en chips y filtros, foco visible global, `prefers-reduced-motion` y contraste en modo oscuro | Transversal | 5h | Diego Avalos, Jeampiero Ramos | Done |
+| T45 | Suite Karma + Jasmine: 15 archivos `*.spec.ts` (62 casos) sobre componentes, `ApiService`, `AuthService` e `I18nService` | Transversal | 8h | Diego Avalos | Done |
+| T46 | Landing: animaciones (ciclista, calculadora, línea de tiempo), pie de página rediseñado, Open Graph en landing y app, términos en i18n | Transversal | 6h | Odar Alcocer, Jeampiero Ramos | Done |
+| T47 | Documentar estructura, ejecución, pantallas y decisiones de diseño del frontend y sincronizar el informe final (34 endpoints y 102 tests) | Transversal | 4h | Diego Avalos, Rodrigo Condor | Done |
+
+Tablero detallado en [docs/sprint-5-board.md](sprint-5-board.md).

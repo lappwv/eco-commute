@@ -23,13 +23,16 @@ EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad 
 
 ---
 
-## 📋 Gestión Ágil del Proyecto y Tableros (Sprints 1, 2, 3 y 4)
+## 📋 Gestión Ágil del Proyecto y Tableros (Sprints 1, 2, 3, 4 y 5)
 
-- **Product Backlog & Sprint Backlogs 1–4:** [docs/product-backlog.md](docs/product-backlog.md)
+- **Informe Oficial del Trabajo Final (Espejo Markdown):** [docs/Universidad Peruana de Ciencias Aplicadas.md](docs/Universidad%20Peruana%20de%20Ciencias%20Aplicadas.md)
+- **Participant Performance Report (Anexo B Oficial — Team Leader):** [docs/participant-performance-report-tf.md](docs/participant-performance-report-tf.md)
+- **Product Backlog & Sprint Backlogs 1–5 (`T01`–`T47`):** [docs/product-backlog.md](docs/product-backlog.md)
 - **Tablero del Sprint 1:** [docs/sprint-1-board.md](docs/sprint-1-board.md)
 - **Tablero del Sprint 2:** [docs/sprint-2-board.md](docs/sprint-2-board.md)
 - **Tablero del Sprint 3:** [docs/sprint-3-board.md](docs/sprint-3-board.md)
 - **Tablero del Sprint 4:** [docs/sprint-4-board.md](docs/sprint-4-board.md)
+- **Tablero del Sprint 5 (Mejora Continua):** [docs/sprint-5-board.md](docs/sprint-5-board.md)
 - **Guía de Contribución y Gitflow:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ---
