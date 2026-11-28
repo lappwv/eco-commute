@@ -124,13 +124,53 @@ const CORRIDORS = {
 
 const translations = {
   es_419: {
-    "nav.skip": "Saltar al contenido",
-    "nav.routes": "Rutas en Lima",
-    "nav.vehicles": "Comparativa de Transporte",
-    "nav.impact": "Calculadora de Ahorro",
+    "nav.skip": "Saltar al contenido", "nav.how": "Cómo funciona", "nav.webapp": "¡Entrar a la App!", "hero.kicker": "¡Muévete sin humo por Lima!", "hero.btn_webapp": "¡Empezar ahora!", "hero.btn_planner": "Ver mapa de rutas", "how.eyebrow": "¡Tan fácil como jugar!", "how.title": "¿Cómo funciona EcoCommute en 3 pasos?", "how.step1": "PASO 1", "how.step2": "PASO 2", "how.step3": "PASO 3", "how.step1_title": "1. Elige tu camino", "how.step1_desc": "Mira en el mapa qué ciclovía o vereda te lleva más rápido y seguro por Lima sin quedarte atrapado en el tráfico.", "how.step2_title": "2. Anota tu aventura", "how.step2_desc": "Guarda tu recorrido en tu bitácora para ver cuánto humo evitaste, subir de nivel y desbloquear medallas.", "how.step3_title": "3. ¡Canjea tus premios!", "how.step3_desc": "Cambia tus puntos por cafés gratis, paseos en bici y entradas a parques en tiendas amigas de Lima.",
+    "nav.menu": "Menú",
+    "meta.title": "EcoCommute — Muévete Feliz y Cuida Lima",
+    "theme.day": "Día",
+    "theme.night": "Noche",
+    "nav.openApp": "¡Abrir Web App!",
+    "aria.lang": "Cambiar idioma (Español / English)",
+    "aria.brand": "EcoCommute Inicio",
+    "aria.mainNav": "Navegación principal",
+    "aria.theme": "Tema de color",
+    "aria.heroMetrics": "Indicadores clave",
+    "aria.simCard": "Mapa de rutas en Lima",
+    "aria.presets": "Rutas predeterminadas de Lima",
+    "aria.map": "Mapa interactivo del recorrido en Lima",
+    "aria.bikeArt": "Ilustración estilizada de bicicleta urbana",
+    "aria.scooterArt": "Ilustración estilizada de scooter eléctrico",
+    "aria.busArt": "Ilustración estilizada de Bus Metropolitano",
+    "aria.carArt": "Ilustración estilizada de auto en hora punta",
+    "aria.profiles": "Perfiles de viaje",
+    "aria.footerNav": "Enlaces secundarios",
+    "nav.routes": "Mapa",
+    "nav.vehicles": "Transporte",
+    "nav.impact": "Calculadora",
     "nav.terms": "Términos y Privacidad",
+    "footer.tagline": "Muévete sin humo, suma puntos y ayuda a que Lima respire mejor en cada viaje.",
+    "footer.explore": "Explora",
+    "footer.app": "En la app",
+    "footer.link_routes": "Planificar rutas",
+    "footer.link_rewards": "Recompensas",
+    "footer.link_ranking": "Ranking por distrito",
+    "footer.pledge_title": "Nuestro compromiso",
+    "footer.pledge_body": "Alineados con el ODS 11.2: transporte seguro, accesible y sostenible para todas las personas de Lima.",
+    "footer.copy": "© 2026 EcoCommute · Ciudad Limpia y Feliz",
+    "footer.made": "Hecho con cariño en Lima, Perú",
+    "terms.metaTitle": "Términos y Privacidad — EcoCommute Lima",
+    "terms.eyebrow": "Transparencia y Protección de Datos",
+    "terms.title": "Privacidad y Términos de Uso",
+    "terms.subtitle": "Cómo cuidamos tu información de movilidad y cómo calculamos tus ahorros de emisiones en Lima.",
+    "terms.back": "Volver",
+    "terms.s1.title": "1. Protección de Datos Personales (Ley N° 29733 — Perú)",
+    "terms.s1.body": "EcoCommute procesa tus trayectos de origen y destino únicamente con el propósito de estimar emisiones de CO₂ evitadas, tiempo de viaje, energía activa y puntos canjeables en comercios aliados. Nunca compartimos ni vendemos tus ubicaciones individuales a terceros; los reportes distritales solo muestran indicadores colectivos y anónimos.",
+    "terms.s2.title": "2. Cómo calculamos tu impacto ambiental",
+    "terms.s2.body": "Para cada recorrido comparamos las emisiones de un automóvil particular promedio en Lima Metropolitana (<strong>170 g CO₂/km</strong>) frente al medio sostenible que elegiste (<strong>0 g CO₂/km</strong> en bicicleta mecánica o caminata, <strong>15 g CO₂/km</strong> en micromovilidad eléctrica y <strong>45 g CO₂/km</strong> en transporte público masivo).",
+    "terms.s3.title": "3. Canje responsable de beneficios",
+    "terms.s3.body": "Los puntos acumulados por tus recorridos verificados pueden canjearse en cafeterías, sistemas de bicicleta pública y espacios culturales afiliados en Lima. Cada cupón es personal y tiene vigencia de 30 días desde su emisión.",
 
-    "hero.title": "Deja el tráfico atrás. <em>Muévete libre</em> por Lima.",
+    "hero.title": "Pedalea, explora y <em>transforma tu ciudad</em>",
     "hero.lead":
       "Planifica tu ruta en bicicleta, scooter o a pie, compara tiempos frente al tráfico vehicular y transforma cada kilómetro sin humo en ahorro económico, salud y recompensas.",
     "hero.btn_map": "Probar rutas en el mapa",
@@ -140,8 +180,8 @@ const translations = {
     "hero.stat_car_sub": "CO₂ por kilómetro",
     "hero.stat_eco_label": "En bici o a pie",
     "hero.stat_eco_sub": "Emisiones directas",
-    "hero.stat_saved_label": "CO₂ evitado hoy",
-    "hero.stat_saved_sub": "En rutas activas",
+    "hero.stat_saved_label": "Ejemplo de ahorro",
+    "hero.stat_saved_sub": "CO₂ en 4,2 km en bici",
 
     "map.eyebrow": "Mapa interactivo · Rutas reales en Lima",
     "map.by_bike": "en ciclovía",
@@ -149,13 +189,13 @@ const translations = {
     "map.stat_dist": "Distancia real",
     "map.stat_co2": "CO₂ evitado",
     "map.stat_points": "Ahorro y puntos",
-    "sim.btn_recycle_trip": "Registrar ruta",
+    "sim.simulate_trip": "Simular viaje",
 
         // Vehículos 4 cards
     "veh.eyebrow": "Comparativa de movilidad",
     "veh.title": "¿Cómo te conviene moverte por Lima?",
     "veh.subtitle": "Compara las 4 formas de recorrer la ciudad en hora punta y descubre cuál te ahorra más tiempo, dinero y emisiones.",
-    "veh.card_bike_badge": "⭐ La más recomendada",
+    "veh.card_bike_badge": "¡La favorita!",
     "veh.bike_title": "Bicicleta urbana",
     "veh.bike_sub": "Rápida y sin tráfico",
     "veh.metric_time": "Tiempo típico (5 km)",
@@ -208,13 +248,53 @@ const translations = {
     "calc.card_reward_desc": "Puntos acumulados para canjear en cafés locales, talleres de bici y comercios aliados."
   },
   en_US: {
-    "nav.skip": "Skip to content",
-    "nav.routes": "Lima Routes",
-    "nav.vehicles": "Mobility Comparison",
-    "nav.impact": "Savings Calculator",
+    "nav.skip": "Skip to content", "nav.how": "How it works", "nav.webapp": "Enter the App!", "hero.kicker": "Move emission-free through Lima!", "hero.btn_webapp": "Start now!", "hero.btn_planner": "Explore route map", "how.eyebrow": "As easy as playing!", "how.title": "How does EcoCommute work in 3 steps?", "how.step1": "STEP 1", "how.step2": "STEP 2", "how.step3": "STEP 3", "how.step1_title": "1. Pick your path", "how.step1_desc": "See on the map which bike lane or walkway gets you through Lima faster and safer without traffic jams.", "how.step2_title": "2. Log your adventure", "how.step2_desc": "Save your ride in your logbook to see how much smoke you avoided, level up, and unlock badges.", "how.step3_title": "3. Redeem your prizes!", "how.step3_desc": "Trade your points for free coffee, bike rides, and park passes at friendly local shops in Lima.",
+    "nav.menu": "Menu",
+    "meta.title": "EcoCommute — Move Happy and Care for Lima",
+    "theme.day": "Day",
+    "theme.night": "Night",
+    "nav.openApp": "Open Web App!",
+    "aria.lang": "Change language (Español / English)",
+    "aria.brand": "EcoCommute Home",
+    "aria.mainNav": "Main navigation",
+    "aria.theme": "Color theme",
+    "aria.heroMetrics": "Key indicators",
+    "aria.simCard": "Lima route map",
+    "aria.presets": "Preset routes in Lima",
+    "aria.map": "Interactive map of the route in Lima",
+    "aria.bikeArt": "Stylized illustration of an urban bicycle",
+    "aria.scooterArt": "Stylized illustration of an electric scooter",
+    "aria.busArt": "Stylized illustration of a Metropolitano bus",
+    "aria.carArt": "Stylized illustration of a car in rush hour",
+    "aria.profiles": "Trip profiles",
+    "aria.footerNav": "Secondary links",
+    "nav.routes": "Map",
+    "nav.vehicles": "Transport",
+    "nav.impact": "Calculator",
     "nav.terms": "Terms & Privacy",
+    "footer.tagline": "Move smoke-free, earn points and help Lima breathe better with every trip.",
+    "footer.explore": "Explore",
+    "footer.app": "In the app",
+    "footer.link_routes": "Plan routes",
+    "footer.link_rewards": "Rewards",
+    "footer.link_ranking": "District ranking",
+    "footer.pledge_title": "Our commitment",
+    "footer.pledge_body": "Aligned with SDG 11.2: safe, accessible and sustainable transport for everyone in Lima.",
+    "footer.copy": "© 2026 EcoCommute · Clean and Happy City",
+    "footer.made": "Made with love in Lima, Peru",
+    "terms.metaTitle": "Terms & Privacy — EcoCommute Lima",
+    "terms.eyebrow": "Transparency and Data Protection",
+    "terms.title": "Privacy and Terms of Use",
+    "terms.subtitle": "How we protect your mobility information and how we calculate your emission savings in Lima.",
+    "terms.back": "Back",
+    "terms.s1.title": "1. Personal Data Protection (Law No. 29733 — Peru)",
+    "terms.s1.body": "EcoCommute processes your origin and destination trips solely to estimate avoided CO₂ emissions, travel time, active energy and points redeemable at partner stores. We never share or sell your individual locations to third parties; district reports only show collective, anonymous indicators.",
+    "terms.s2.title": "2. How we calculate your environmental impact",
+    "terms.s2.body": "For each trip we compare the emissions of an average private car in Metropolitan Lima (<strong>170 g CO₂/km</strong>) with the sustainable mode you chose (<strong>0 g CO₂/km</strong> by mechanical bicycle or on foot, <strong>15 g CO₂/km</strong> on electric micromobility and <strong>45 g CO₂/km</strong> on mass public transport).",
+    "terms.s3.title": "3. Responsible reward redemption",
+    "terms.s3.body": "Points earned from your verified trips can be redeemed at cafés, public bicycle systems and affiliated cultural venues in Lima. Each coupon is personal and valid for 30 days from issue.",
 
-    "hero.title": "Leave traffic behind. <em>Move freely</em> through Lima.",
+    "hero.title": "PEDAL, EXPLORE, <em>LOVE YOUR CITY</em>",
     "hero.lead":
       "Plan your route by bicycle, scooter, or walking, compare travel times against traffic gridlocks, and turn every emission-free kilometer into money saved, health, and local rewards.",
     "hero.btn_map": "Explore routes on map",
@@ -224,8 +304,8 @@ const translations = {
     "hero.stat_car_sub": "CO₂ per kilometer",
     "hero.stat_eco_label": "By bike or foot",
     "hero.stat_eco_sub": "Direct emissions",
-    "hero.stat_saved_label": "CO₂ avoided today",
-    "hero.stat_saved_sub": "On active routes",
+    "hero.stat_saved_label": "Example savings",
+    "hero.stat_saved_sub": "CO₂ on a 4.2 km bike trip",
 
     "map.eyebrow": "Interactive map · Real routes in Lima",
     "map.by_bike": "by bike lane",
@@ -233,13 +313,13 @@ const translations = {
     "map.stat_dist": "Real distance",
     "map.stat_co2": "CO₂ avoided",
     "map.stat_points": "Savings & points",
-    "sim.btn_recycle_trip": "Log route",
+    "sim.simulate_trip": "Simulate trip",
 
         // Vehículos 4 cards
     "veh.eyebrow": "Urban mobility comparison",
     "veh.title": "What is the best way to move through Lima?",
     "veh.subtitle": "Compare all 4 rush-hour commute options and discover which one saves you the most time, money, and emissions.",
-    "veh.card_bike_badge": "⭐ Most recommended",
+    "veh.card_bike_badge": "Everyone's favorite!",
     "veh.bike_title": "Urban bicycle",
     "veh.bike_sub": "Fast & traffic-free",
     "veh.metric_time": "Typical time (5 km)",
@@ -293,11 +373,10 @@ const translations = {
   }
 };
 
-let currentLang = localStorage.getItem("ecocommute_lang") || "es_419";
+const savedLang = localStorage.getItem("ecocommute_lang");
+let currentLang = savedLang === "en_US" ? "en_US" : "es_419";
 let currentCorridor = "miraflores";
 let currentKm = CORRIDORS.miraflores.km;
-let sessionRecycledGrams = 1920;
-let sessionTripsCount = 3;
 let alchemyTrips = 6;
 let alchemyKm = 4.2;
 
@@ -308,14 +387,11 @@ let limaTileLayer = null;
 function updateLimaMapTiles() {
   if (!limaMapInstance || typeof window.L === "undefined") return;
   const L = window.L;
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
-  const tileUrl = isDark
-    ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-    : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
+  const tileUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
   const attribution =
-    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>';
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
 
   if (limaTileLayer) {
     limaMapInstance.removeLayer(limaTileLayer);
@@ -323,8 +399,7 @@ function updateLimaMapTiles() {
 
   limaTileLayer = L.tileLayer(tileUrl, {
     attribution,
-    maxZoom: 19,
-    subdomains: "abcd"
+    maxZoom: 19
   }).addTo(limaMapInstance);
 }
 
@@ -425,13 +500,6 @@ function setupLimaHeroMap() {
   renderLimaMapRoute();
 }
 
-function updateSessionFloraBanner() {
-  const counterEl = document.getElementById("session-recycled-co2");
-  if (counterEl) {
-    counterEl.textContent = `${sessionRecycledGrams.toLocaleString()} g`;
-  }
-}
-
 function renderSimulatorMetrics() {
   const isEn = currentLang === "en_US";
   const corridor = CORRIDORS[currentCorridor] || CORRIDORS.miraflores;
@@ -471,14 +539,74 @@ function renderSimulatorMetrics() {
   renderLimaMapRoute();
 }
 
-function renderAlchemyLab() {
+// ---- Number ticker (estilo Magic UI): el número viaja con un resorte hasta su nuevo valor ----
+const NUMBER_TICKER_STIFFNESS = 160;
+const NUMBER_TICKER_DAMPING = 44;
+const numberTickers = new WeakMap();
+
+function tickNumber(el, target, decimals, render, from) {
+  if (!el) return;
+
+  let state = numberTickers.get(el);
+  if (!state) {
+    state = { cur: target, vel: 0, raf: 0, last: 0 };
+    numberTickers.set(el, state);
+  }
+  state.target = target;
+  state.render = render;
+  state.eps = 0.25 * Math.pow(10, -decimals);
+  if (from !== undefined) {
+    state.cur = from;
+    state.vel = 0;
+  }
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || state.cur === target) {
+    cancelAnimationFrame(state.raf);
+    state.raf = 0;
+    state.cur = target;
+    state.vel = 0;
+    el.textContent = render(target);
+    return;
+  }
+
+  el.textContent = render(state.cur);
+  if (state.raf) return;
+
+  const step = (now) => {
+    const dt = Math.min((now - state.last) / 1000, 0.05);
+    state.last = now;
+    const slices = Math.max(1, Math.ceil(dt * 240));
+    const h = dt / slices;
+    for (let i = 0; i < slices; i++) {
+      const accel = -NUMBER_TICKER_STIFFNESS * (state.cur - state.target) - NUMBER_TICKER_DAMPING * state.vel;
+      state.vel += accel * h;
+      state.cur += state.vel * h;
+    }
+
+    if (Math.abs(state.cur - state.target) < state.eps && Math.abs(state.vel) < state.eps * 20) {
+      state.cur = state.target;
+      state.vel = 0;
+      state.raf = 0;
+      el.textContent = state.render(state.target);
+      return;
+    }
+    el.textContent = state.render(state.cur);
+    state.raf = requestAnimationFrame(step);
+  };
+
+  state.last = performance.now();
+  state.raf = requestAnimationFrame(step);
+}
+
+function renderAlchemyLab(fromZero) {
   const isEn = currentLang === "en_US";
+  const from = fromZero === true ? 0 : undefined;
   const annualKm = alchemyTrips * alchemyKm * 52;
   const annualGrams = annualKm * 152;
-  const annualKgNum = annualGrams / 1000;
-  const annualKg = annualKgNum.toFixed(1);
+  const annualKg = Number((annualGrams / 1000).toFixed(1));
   const petBottles = Math.round(annualGrams / 82.8);
-  const trees = (annualGrams / 21000).toFixed(1);
+  const trees = Number((annualGrams / 21000).toFixed(1));
   const greenPoints = Math.round(annualKm * 3.57);
   const fuelLiters = Math.round(annualKm * 0.065);
   const trafficHours = Math.round((alchemyTrips * 52 * (alchemyKm * 1.9)) / 60);
@@ -494,12 +622,43 @@ function renderAlchemyLab() {
 
   if (tripsOut) tripsOut.textContent = isEn ? `${alchemyTrips} rides/wk` : `${alchemyTrips} viajes/sem`;
   if (kmOut) kmOut.textContent = `${alchemyKm.toFixed(1)} km`;
-  if (annualKgEl) annualKgEl.textContent = annualKg;
-  if (fuelEl) fuelEl.textContent = isEn ? `${fuelLiters} L / yr` : `${fuelLiters} L / año`;
-  if (hoursEl) hoursEl.textContent = isEn ? `${trafficHours} h / yr` : `${trafficHours} h / año`;
-  if (petEl) petEl.textContent = isEn ? `${petBottles.toLocaleString()} bottles` : `${petBottles.toLocaleString()} botellas`;
-  if (treesEl) treesEl.textContent = isEn ? `${trees} trees` : `${trees} árboles`;
-  if (ptsEl) ptsEl.textContent = `+${greenPoints.toLocaleString()} pts`;
+
+  const figNum = (el) => (el ? el.querySelector(".fig-num") : null);
+  const setUnit = (el, text) => {
+    const unit = el ? el.querySelector(".fig-unit") : null;
+    if (unit) unit.textContent = text;
+  };
+
+  // Pulso breve en la cifra que cambio (no en cada evento del slider).
+  const bump = (el, value) => {
+    if (!el || fromZero === true) return;
+    const key = String(value);
+    if (el.dataset.lastValue === key) return;
+    const isFirst = el.dataset.lastValue === undefined;
+    el.dataset.lastValue = key;
+    if (isFirst) return;
+    el.classList.remove("is-bump");
+    void el.offsetWidth;
+    el.classList.add("is-bump");
+  };
+  bump(annualKgEl, annualKg);
+  bump(figNum(fuelEl), fuelLiters);
+  bump(figNum(hoursEl), trafficHours);
+  bump(figNum(petEl), petBottles);
+  bump(figNum(treesEl), trees);
+  bump(figNum(ptsEl), greenPoints);
+
+  tickNumber(annualKgEl, annualKg, 1, (v) => v.toFixed(1), from);
+  tickNumber(figNum(fuelEl), fuelLiters, 0, (v) => String(Math.round(v)), from);
+  setUnit(fuelEl, isEn ? "L / yr" : "L / año");
+  tickNumber(figNum(hoursEl), trafficHours, 0, (v) => String(Math.round(v)), from);
+  setUnit(hoursEl, isEn ? "h / yr" : "h / año");
+  tickNumber(figNum(petEl), petBottles, 0, (v) => Math.round(v).toLocaleString(), from);
+  setUnit(petEl, isEn ? "bottles" : "botellas");
+  tickNumber(figNum(treesEl), trees, 1, (v) => v.toFixed(1), from);
+  setUnit(treesEl, isEn ? "trees" : "árboles");
+  tickNumber(figNum(ptsEl), greenPoints, 0, (v) => "+" + Math.round(v).toLocaleString(), from);
+  setUnit(ptsEl, "pts");
 }
 
 function applyTranslations(lang) {
@@ -515,37 +674,50 @@ function applyTranslations(lang) {
     }
   });
 
-  const toggleBtn = document.getElementById("lang-toggle");
-  if (toggleBtn) {
-    toggleBtn.setAttribute("aria-pressed", lang === "en_US" ? "true" : "false");
-    const esSpan = toggleBtn.querySelector(".lang-es");
-    const enSpan = toggleBtn.querySelector(".lang-en");
-    if (esSpan && enSpan) {
-      esSpan.classList.toggle("active", lang !== "en_US");
-      enSpan.classList.toggle("active", lang === "en_US");
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (dict[key] !== undefined) {
+      el.setAttribute("aria-label", dict[key]);
     }
+  });
+
+  const titleKey = document.body.dataset.titleKey || "meta.title";
+  if (dict[titleKey] !== undefined) {
+    document.title = dict[titleKey];
   }
 
-  updateSessionFloraBanner();
+  const esBtn = document.getElementById("lang-flag-es");
+  const enBtn = document.getElementById("lang-flag-en");
+  if (esBtn && enBtn) {
+    esBtn.classList.toggle("active", lang !== "en_US");
+    esBtn.setAttribute("aria-pressed", lang !== "en_US" ? "true" : "false");
+    enBtn.classList.toggle("active", lang === "en_US");
+    enBtn.setAttribute("aria-pressed", lang === "en_US" ? "true" : "false");
+  }
+
   renderSimulatorMetrics();
   renderAlchemyLab();
 }
 
 function setupLanguageToggle() {
-  const toggleBtn = document.getElementById("lang-toggle");
-  if (!toggleBtn) return;
-
-  toggleBtn.addEventListener("click", () => {
-    const nextLang = currentLang === "es_419" ? "en_US" : "es_419";
-    applyTranslations(nextLang);
-  });
+  const esBtn = document.getElementById("lang-flag-es");
+  const enBtn = document.getElementById("lang-flag-en");
+  if (esBtn) {
+    esBtn.addEventListener("click", () => applyTranslations("es_419"));
+  }
+  if (enBtn) {
+    enBtn.addEventListener("click", () => applyTranslations("en_US"));
+  }
 }
 
 function setupThemeSwitcher() {
   const themeButtons = document.querySelectorAll(".biome-chip");
   const root = document.documentElement;
 
-  const savedTheme = localStorage.getItem("ecocommute_theme") || "light";
+  const savedTheme =
+      localStorage.getItem("ecocommute_theme_v3") ||
+      root.getAttribute("data-theme") ||
+      "light";
   root.setAttribute("data-theme", savedTheme);
 
   themeButtons.forEach((btn) => {
@@ -557,7 +729,7 @@ function setupThemeSwitcher() {
     btn.addEventListener("click", () => {
       const theme = btn.getAttribute("data-theme-target");
       root.setAttribute("data-theme", theme);
-      localStorage.setItem("ecocommute_theme", theme);
+      localStorage.setItem("ecocommute_theme_v3", theme);
 
       themeButtons.forEach((b) => {
         const active = b === btn;
@@ -572,10 +744,12 @@ function setupThemeSwitcher() {
 
 function setupScrollAnimations() {
   const elements = document.querySelectorAll("[data-scroll-reveal]");
-  if (!("IntersectionObserver" in window)) {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || prefersReduced) {
     elements.forEach((el) => el.classList.add("is-revealed"));
     return;
   }
+  document.documentElement.classList.add("js-reveal-ready");
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -594,7 +768,6 @@ function setupScrollAnimations() {
 
 function setupSimulator() {
   const corridorBtns = document.querySelectorAll(".corridor-btn");
-  const recycleBtn = document.getElementById("recycle-trip-btn");
   const routeTitleEl = document.getElementById("sim-route-title");
 
   corridorBtns.forEach((btn) => {
@@ -612,28 +785,6 @@ function setupSimulator() {
       routeTitleEl?.focus({ preventScroll: true });
     });
   });
-
-  if (recycleBtn) {
-    recycleBtn.addEventListener("click", () => {
-      const addedGrams = Math.round(currentKm * 152);
-      const earnedPts = Math.max(5, Math.round(currentKm * 3.57));
-      sessionRecycledGrams += addedGrams;
-      sessionTripsCount += 1;
-      updateSessionFloraBanner();
-
-      const labelSpan = recycleBtn.querySelector("[data-i18n='sim.btn_recycle_trip']");
-      if (labelSpan) {
-        const isEn = currentLang === "en_US";
-        labelSpan.textContent = isEn
-          ? `Route logged (+${earnedPts} pts)`
-          : `Ruta registrada (+${earnedPts} pts)`;
-        setTimeout(() => {
-          const dict = translations[currentLang] || translations.es_419;
-          labelSpan.textContent = dict["sim.btn_recycle_trip"];
-        }, 2200);
-      }
-    });
-  }
 }
 
 function setupAlchemyLab() {
@@ -671,14 +822,136 @@ function setupAlchemyLab() {
   }
 
   renderAlchemyLab();
+
+  // Al llegar a la calculadora los números suben desde 0, como en Magic UI.
+  const workbench = document.querySelector(".alchemy-workbench");
+  if (workbench && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          revealObserver.disconnect();
+          renderAlchemyLab(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    revealObserver.observe(workbench);
+  }
+}
+
+function setupCardTilt() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const cardSelector =
+      ".how-step-card, .transport-card:not(.is-recommended), .impact-stat-card, .metric-item, .alchemy-summary-card";
+
+  document.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType === "touch") return;
+        const card = event.target.closest && event.target.closest(cardSelector);
+        if (!card) return;
+
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        card.style.setProperty("--mx", x + "px");
+        card.style.setProperty("--my", y + "px");
+        card.style.setProperty("--rx", ((y / rect.height - 0.5) * -4).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((x / rect.width - 0.5) * 4).toFixed(2) + "deg");
+      },
+      { passive: true }
+  );
+}
+
+function setupTransportParallax() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  document.querySelectorAll(".transport-card-media").forEach((media) => {
+    media.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType === "touch") return;
+        const rect = media.getBoundingClientRect();
+        const px = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+        media.style.setProperty("--px", px.toFixed(3));
+      },
+      { passive: true }
+    );
+    media.addEventListener("pointerleave", () => media.style.setProperty("--px", "0"));
+  });
+}
+
+// Pantallas táctiles no tienen hover: la escena corre sola mientras la tarjeta está a la vista.
+function setupTransportTouchLive() {
+  if (!window.matchMedia("(hover: none)").matches) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-live", entry.isIntersecting);
+      });
+    },
+    { threshold: 0.6 }
+  );
+  document.querySelectorAll(".transport-card").forEach((card) => observer.observe(card));
+}
+
+function setupLandingNavigation() {
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("landing-nav");
+  if (!toggle || !nav) return;
+
+  const topbar = toggle.closest(".topbar");
+  const compact = window.matchMedia("(max-width: 1120px)");
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+  const setOpen = open => toggle.setAttribute("aria-expanded", String(open));
+
+  topbar.classList.add("has-mobile-menu");
+  toggle.addEventListener("click", () => setOpen(!isOpen()));
+
+  nav.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (!compact.matches || !link) return;
+
+    setOpen(false);
+    if (link.hash && link.pathname === location.pathname) {
+      const section = document.getElementById(link.hash.slice(1));
+      section?.focus({ preventScroll: true });
+    }
+  });
+
+  topbar.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !isOpen()) return;
+    setOpen(false);
+    toggle.focus();
+  });
+
+  document.addEventListener("click", event => {
+    if (isOpen() && !topbar.contains(event.target)) setOpen(false);
+  });
+  topbar.addEventListener("focusout", event => {
+    if (event.relatedTarget && !topbar.contains(event.relatedTarget)) setOpen(false);
+  });
+  compact.addEventListener("change", () => {
+    if (compact.matches && nav.contains(document.activeElement)) toggle.focus();
+    setOpen(false);
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  setupLandingNavigation();
+  setupTransportParallax();
+  setupTransportTouchLive();
   setupLimaHeroMap();
   setupThemeSwitcher();
   setupScrollAnimations();
   setupLanguageToggle();
   setupSimulator();
   setupAlchemyLab();
+  setupCardTilt();
   applyTranslations(currentLang);
 });
