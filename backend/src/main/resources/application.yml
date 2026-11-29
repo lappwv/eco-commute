@@ -48,7 +48,7 @@ app:
     api-key: ${OPENAI_API_KEY:}
   gemini:
     api-key: ${GEMINI_API_KEY:}
-    model: ${GEMINI_MODEL:gemini-1.5-flash}
+    model: ${GEMINI_MODEL:gemini-flash-latest}
   seed-demo-data: ${SEED_DEMO_DATA:true}
   cors:
     # Dominios del frontend (GitHub Pages, Vercel y desarrollo local). Se puede reemplazar con CORS_ALLOWED_ORIGINS.
