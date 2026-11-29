@@ -7,7 +7,7 @@
 > - **Landing Page Pública (`es_419` / `en_US`):** [https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/) · Mirror Vercel: [https://eco-commute-frontend.vercel.app/](https://eco-commute-frontend.vercel.app/)
 > - **API Backend en Render (Health Check):** [https://ecocommute-backend-a14m.onrender.com/health](https://ecocommute-backend-a14m.onrender.com/health)
 > - **Documentación OpenAPI 3.0 / Swagger UI (35 operaciones: 34 bajo `/api/v1` + `/health`):** [https://ecocommute-backend-a14m.onrender.com/swagger-ui.html](https://ecocommute-backend-a14m.onrender.com/swagger-ui.html)
-> - **Tablero de Gestión (GitHub Projects):** [https://github.com/users/lappwv/projects/1](https://github.com/users/lappwv/projects/1)
+> - **Tablero de Gestión (Kanban: To Do, In Process, To Review, Done):** [https://lappwv.github.io/eco-commute/board/](https://lappwv.github.io/eco-commute/board/)
 
 EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad urbana sostenible en Lima Metropolitana, alineada con el **ODS 11 (Meta 11.2: Proporcionar acceso a sistemas de transporte seguros, asequibles, accesibles y sostenibles para todos)** mediante planificación de rutas ecoeficientes con **OSRM**, cuantificación de CO₂ evitado, gamificación con EcoPuntos, medallas, retos comunitarios, catálogo de recompensas, rankings por distrito y recomendaciones inteligentes explicadas con **Google Gemini (`gemini-2.5-flash`)**.
 
