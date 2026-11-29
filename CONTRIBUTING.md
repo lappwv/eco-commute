@@ -4,10 +4,9 @@ El trabajo de ingeniería del equipo se organiza **por features** bajo flujo Git
 
 El desarrollo partió de una estructura base y arquitectura general preparada por Rodrigo Condor (organización del backend Spring Boot 3, seguridad JWT, base SPA en Angular 18 e infraestructura de despliegue); a partir de esa base, cada integrante desarrolló e integró sus módulos extremo a extremo (Frontend Angular + Backend Spring Boot + Pruebas).
 
-Arquitectura implementada del producto (**Trabajo Final**):
-- **Frontend Web Application (`frontend-angular/`):** Angular 18 + TypeScript + Angular Material + Leaflet 1.9 + i18n (`es_419`/`en_US`) + accesibilidad WCAG 2.1 AA.
-- **Landing Page (`frontend/landing/`):** HTML5 semántico, CSS3 moderno, JavaScript ES6+ y mapa interactivo de corredores de Lima.
-- **Backend RESTful API (`backend/`):** Java 21 + Spring Boot 3.3.3 + Spring Security (JWT + RBAC) + Spring Data JPA + PostgreSQL 16 + OSRM + Google Gemini (`gemini-1.5-flash`) + 34 endpoints OpenAPI 3.0.
+Arquitectura implementada del producto (**Trabajo Final — Repositorios Separados**):
+- **Backend RESTful API (este repositorio, `backend/`):** Java 21 + Spring Boot 3.3.3 + Spring Security (JWT + RBAC) + Spring Data JPA + PostgreSQL 16 + OSRM + Google Gemini (`gemini-2.5-flash`) + 35 operaciones OpenAPI 3.0.
+- **Frontend Web Application y Landing Page (`lappwv/eco-commute-frontend`):** Angular 18 + Angular Material + Leaflet 1.9 + i18n (`es_419`/`en_US`) + accesibilidad WCAG 2.1 AA, desplegado en Vercel (`https://eco-commute-frontend.vercel.app/`) y GitHub Pages.
 
 ## 1. Configuración inicial (una sola vez)
 
@@ -32,17 +31,17 @@ Cada feature es una **rebanada vertical**: entidad + repositorio + servicio + co
 ## 3. Flujo de trabajo y verificación antes de cada PR
 
 ```powershell
-# 1. Verificar suite de 102 pruebas automatizadas en el backend:
+# 1. Verificar suite de pruebas automatizadas en el backend (requiere JDK 21):
 cd backend
 .\mvnw.cmd -q clean test
 
-# 2. Verificar compilación de producción en Angular 18:
-cd ../frontend-angular
-npx ng build --base-href /eco-commute/app/
+# 2. En el repositorio frontend (eco-commute-frontend), verificar tests Karma y build:
+npm --prefix frontend-angular test -- --watch=false --browsers=ChromeHeadless
+npm run build
 ```
 
 ## 4. Requisitos de calidad del repositorio (Rúbrica TF)
 
 - Historial con commits de todos los integrantes del equipo.
-- Rama `main` siempre estable (`102 tests` de backend en verde + build de producción de `frontend-angular` sin errores).
+- Rama `main` siempre estable (suite de pruebas de backend en verde + build de producción y tests Karma del frontend sin errores).
 - Modelo de datos (`database/eco_commute_schema.sql`) y diagramas C4 / UML / ERD (`assets/capitulo-3/`) sincronizados con el código.

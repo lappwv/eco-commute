@@ -38,7 +38,7 @@ SPRING_DATASOURCE_PASSWORD=postgres
 # Generar con: openssl rand -hex 32
 JWT_SECRET=<tu-secreto-de-al-menos-32-bytes>
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.0-flash
+GEMINI_MODEL=gemini-2.5-flash
 SEED_DEMO_DATA=true
 ```
 
@@ -73,44 +73,15 @@ Ejecutar pruebas:
 
 ## Endpoints principales
 
-La API se mantiene deliberadamente acotada al alcance del TP: autenticación, rutas,
-viajes, CO₂, gamificación, dashboard, ranking, rewards, challenges, CRUD
-administrativo esencial y seguridad. Se redujo de 46 a 25 rutas expuestas
-(24 bajo `/api/v1` y `GET /health`) para eliminar endpoints auxiliares y
-sobre-ingeniería, sin cambiar el Product Backlog ni las HU01-HU14.
+La API expone **35 operaciones REST** (34 bajo `/api/v1` y `GET /health`) con ejemplos de request/response verificados por `OpenApiDocumentationTest` y visibles en `/swagger-ui.html` y `/v3/api-docs`:
 
-```text
-POST   /api/v1/auth/register
-POST   /api/v1/auth/login
-GET    /api/v1/users/me
-POST   /api/v1/routes/plan
-POST   /api/v1/trips
-GET    /api/v1/trips/history
-GET    /api/v1/trips/{tripId}                          (admin)
-PUT    /api/v1/trips/{tripId}                          (admin)
-DELETE /api/v1/trips/{tripId}                          (admin)
-GET    /api/v1/dashboard/summary
-GET    /api/v1/dashboard/community-impact
-GET    /api/v1/leaderboard[?district={district}]
-GET    /api/v1/rewards
-POST   /api/v1/rewards/{rewardId}/redeem
-GET    /api/v1/redemptions
-GET    /api/v1/challenges
-GET    /api/v1/admin/rewards
-POST   /api/v1/admin/rewards
-PUT    /api/v1/admin/rewards/{id}
-DELETE /api/v1/admin/rewards/{id}
-GET    /api/v1/admin/challenges
-POST   /api/v1/admin/challenges
-PUT    /api/v1/admin/challenges/{id}
-DELETE /api/v1/admin/challenges/{id}
-GET    /health
-```
-
-Son 25 rutas expuestas: `GET /api/v1/leaderboard` es un único endpoint cuyo
-query param `district` es opcional (sin `district` devuelve el ranking general,
-con `district` filtra por distrito). El conteo se puede verificar en vivo contra
-`/v3/api-docs`.
+- **Auth & Usuarios:** `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/google`, `GET /api/v1/users/me`
+- **Rutas & Viajes:** `POST /api/v1/routes/plan`, `POST /api/v1/trips`, `GET /api/v1/trips/history`, `GET/PUT/DELETE /api/v1/trips/{tripId}`
+- **Dashboard & Gamificación:** `GET /api/v1/dashboard/summary`, `GET /api/v1/dashboard/community-impact`, `GET /api/v1/dashboard/ai-insight`, `GET /api/v1/gamification/stats`, `GET /api/v1/gamification/milestones`, `GET /api/v1/gamification/badges`, `GET /api/v1/gamification/badges/catalog`
+- **Leaderboard & Retos:** `GET /api/v1/leaderboard`, `GET /api/v1/leaderboard/districts`, `GET /api/v1/leaderboard/districts/summary`, `GET /api/v1/leaderboard/users`, `GET /api/v1/challenges`, `GET /api/v1/challenges/{id}`
+- **Recompensas & Canjes:** `GET /api/v1/rewards`, `POST /api/v1/rewards/{rewardId}/redeem`, `GET /api/v1/redemptions`
+- **Admin (`ROLE_ADMIN`):** CRUD completo en `/api/v1/admin/rewards`, `/api/v1/admin/challenges` y endpoints de KPIs/gestión
+- **Health:** `GET /health`
 
 ### Cobertura de HU10-HU14
 
@@ -141,6 +112,6 @@ con `district` filtra por distrito). El conteo se puede verificar en vivo contra
 - `GOOGLE_CLIENT_ID`: habilita autenticación con Google si se configura el cliente real.
 - `OPENAI_API_KEY`: habilita sugerencias de rutas con IA si se configura la clave.
 - `GEMINI_API_KEY`: habilita sugerencias de rutas con Google Gemini. Si ambas claves estan configuradas, Gemini tiene prioridad y OpenAI queda como alternativa de respaldo.
-- `GEMINI_MODEL`: permite cambiar el modelo de Gemini; el valor por defecto es `gemini-2.0-flash`.
+- `GEMINI_MODEL`: permite cambiar el modelo de Gemini; el valor por defecto es `gemini-2.5-flash`.
 
 Si esas variables no están configuradas, el backend mantiene el flujo principal con autenticación local, viajes, CO2, puntos, dashboard y ranking.
