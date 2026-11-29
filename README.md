@@ -1,9 +1,8 @@
 # EcoCommute — Movilidad Urbana Sostenible en Lima (Trabajo Final)
 
 > ### 🌐 Enlaces Oficiales de Despliegue en Producción
-> - **Web Application SPA (Angular 18 + Angular Material + Leaflet):** [https://lappwv.github.io/eco-commute/app/](https://lappwv.github.io/eco-commute/app/) · Mirror en Vercel: [https://eco-commute-frontend.vercel.app/app/](https://eco-commute-frontend.vercel.app/app/)
-> - **Landing Page Pública (`es_419` / `en_US`):** [https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/) · Mirror en Vercel: [https://eco-commute-frontend.vercel.app/](https://eco-commute-frontend.vercel.app/)
-> - **Repositorio Frontend Dedicado (Angular 18 + Landing Page):** [https://github.com/paulollito29-sketch/eco-commute-frontend](https://github.com/paulollito29-sketch/eco-commute-frontend)
+> - **Web Application SPA (Angular 18 + Angular Material + Leaflet):** [https://lappwv.github.io/eco-commute/app/](https://lappwv.github.io/eco-commute/app/)
+> - **Landing Page Pública (`es_419` / `en_US`):** [https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/)
 > - **API Backend en Render (Health Check):** [https://ecocommute-backend-a14m.onrender.com/health](https://ecocommute-backend-a14m.onrender.com/health)
 > - **Documentación OpenAPI 3.0 / Swagger UI (34 Endpoints Activos):** [https://ecocommute-backend-a14m.onrender.com/swagger-ui.html](https://ecocommute-backend-a14m.onrender.com/swagger-ui.html)
 > - **Tablero de Gestión (GitHub Projects):** [https://github.com/users/lappwv/projects/1](https://github.com/users/lappwv/projects/1)
@@ -42,16 +41,18 @@ EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad 
 - **Backend RESTful API (`backend/`):** Java 21 + Spring Boot 3.3.3 + Spring Security (JWT stateless + RBAC `@PreAuthorize`) + Spring Data JPA / Hibernate + Bean Validation + 34 endpoints documentados en OpenAPI 3.0 / Swagger UI.
 - **Base de Datos (`database/`):** PostgreSQL 16 en producción (Render Managed PostgreSQL) y H2 en memoria para la suite de 102 pruebas automatizadas.
 - **Servicios Externos:** Ruteo geoespacial con **OSRM** (con fallback geodésico Haversine) e inteligencia artificial generativa con **Google Gemini (`gemini-1.5-flash`)** (con fallback heurístico determinista).
-- **Frontend:** Separado en el repositorio independiente [`paulollito29-sketch/eco-commute-frontend`](https://github.com/paulollito29-sketch/eco-commute-frontend), desplegado en Vercel ([https://eco-commute-frontend.vercel.app/](https://eco-commute-frontend.vercel.app/)) y GitHub Pages ([https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/)).
+- **Frontend Web App (`frontend-angular/`) & Landing Page (`frontend/landing/`):** Aplicación SPA en Angular 18 + TypeScript + Angular Material + Leaflet (con 62 pruebas Karma + Jasmine) y Landing Page pública bilingüe (`es_419`/`en_US`), desplegadas en GitHub Pages ([https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/) y [https://lappwv.github.io/eco-commute/app/](https://lappwv.github.io/eco-commute/app/)).
 
 ---
 
 ## 📁 Estructura del Repositorio
 
 ```text
+frontend-angular/        Aplicación Web SPA en Angular 18 + Angular Material + Leaflet (HU01–HU14 + 62 specs)
+frontend/landing/        Landing Page pública bilingüe (es_419 / en_US) con mapa interactivo y calculadora CO₂
 backend/                 API RESTful en Spring Boot 3.3.3 (Java 21) con 34 endpoints y 102 tests automatizados
 database/                Esquema DDL y scripts SQL para PostgreSQL
-docs/                    Product Backlog priorizado por valor de negocio, tableros de Sprints 1–4 y documentación
+docs/                    Product Backlog priorizado por valor de negocio, tableros de Sprints 1–5 y documentación
 assets/                  Recursos gráficos del informe y diagramas de arquitectura
 render.yaml              Blueprint de infraestructura como código (Backend Docker + PostgreSQL)
 ```
