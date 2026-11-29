@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCommute — Agile Kanban Board (#1) · GitHub Projects</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --blue: #58a6ff;
+      --green: #3fb950;
+      --amber: #d29922;
+      --purple: #a371f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .title-cluster { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .title-cluster h1 { font-size: 1.15rem; font-weight: 700; color: #f0f6fc; }
+    .badge-public {
+      background: #1f6feb;
+      border: 1px solid #388bfd;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .links-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .links-row a {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #21262d;
+    }
+    .links-row a:hover { border-color: var(--blue); }
+    .subbar {
+      padding: 10px 24px;
+      border-bottom: 1px solid #21262d;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: #21262d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: #238636; border-color: #2ea043; color: #fff; }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(290px, 1fr));
+      gap: 16px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      flex: 1;
+    }
+    .col {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 150px);
+    }
+    .col-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .col-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.95rem; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .count-pill {
+      background: #21262d;
+      border: 1px solid var(--border);
+      color: #c9d1d9;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .cards-list {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 8px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card.todo { border-left-color: var(--muted); }
+    .card.inprocess { border-left-color: var(--amber); }
+    .card.toreview { border-left-color: var(--purple); }
+    .card.done { border-left-color: var(--green); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .card-id { color: var(--blue); font-size: 0.76rem; font-weight: 700; }
+    .card-author {
+      background: #21262d;
+      color: #c9d1d9;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .card-title { font-size: 0.86rem; font-weight: 600; line-height: 1.35; color: var(--text); }
+    .card-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #21262d;
+      padding-top: 6px;
+    }
+    .est-tag {
+      background: rgba(56, 139, 253, 0.14);
+      color: #79c0ff;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title-cluster">
+      <h1>lappwv / Projects / EcoCommute — Agile Product &amp; Sprint Board (#1)</h1>
+      <span class="badge-public">Public</span>
+    </div>
+    <div class="links-row">
+      <a href="https://lappwv.github.io/eco-commute/">Landing Page</a>
+      <a href="https://lappwv.github.io/eco-commute/app/">Web App (Angular 18)</a>
+      <a href="https://ecocommute-backend-a14m.onrender.com/swagger-ui.html" target="_blank">Swagger UI (35 ops)</a>
+      <a href="https://github.com/lappwv/eco-commute" target="_blank">Repo Backend</a>
+      <a href="https://github.com/lappwv/eco-commute-frontend" target="_blank">Repo Frontend</a>
+    </div>
+  </header>
+
+  <div class="subbar">
+    <span>14 Historias de Usuario (HU01–HU14 · 73 Story Points) · 47 Engineering Tasks (T01–T47 · rango 4h–8h) · Sprints 1 al 5</span>
+    <div class="filter-pills">
+      <button class="filter-btn active" onclick="filterSprint('ALL', this)">Todos (Sprints 1–5)</button>
+      <button class="filter-btn" onclick="filterSprint('S1', this)">Sprint 1</button>
+      <button class="filter-btn" onclick="filterSprint('S2', this)">Sprint 2</button>
+      <button class="filter-btn" onclick="filterSprint('S3', this)">Sprint 3</button>
+      <button class="filter-btn" onclick="filterSprint('S4', this)">Sprint 4</button>
+      <button class="filter-btn" onclick="filterSprint('S5', this)">Sprint 5</button>
+    </div>
+  </div>
+
+  <main class="board-grid">
+    <!-- Column 1: To Do -->
+    <section class="col">
+      <div class="col-head">
+        <div class="col-title"><span class="dot" style="background:#8b949e"></span> To Do</div>
+        <span class="count-pill" id="count-todo">2</span>
+      </div>
+      <div class="cards-list" id="list-todo"></div>
+    </section>
+
+    <!-- Column 2: In Process -->
+    <section class="col">
+      <div class="col-head">
+        <div class="col-title"><span class="dot" style="background:#d29922"></span> In Process</div>
+        <span class="count-pill" id="count-inprocess">3</span>
+      </div>
+      <div class="cards-list" id="list-inprocess"></div>
+    </section>
+
+    <!-- Column 3: To Review -->
+    <section class="col">
+      <div class="col-head">
+        <div class="col-title"><span class="dot" style="background:#a371f7"></span> To Review</div>
+        <span class="count-pill" id="count-toreview">4</span>
+      </div>
+      <div class="cards-list" id="list-toreview"></div>
+    </section>
+
+    <!-- Column 4: Done -->
+    <section class="col">
+      <div class="col-head">
+        <div class="col-title"><span class="dot" style="background:#3fb950"></span> Done</div>
+        <span class="count-pill" id="count-done">47</span>
+      </div>
+      <div class="cards-list" id="list-done"></div>
+    </section>
+  </main>
+
+  <script>
+    const TASKS = [
+      // To Do (Post-TF Roadmap)
+      { col: 'todo', sprint: 'S5', id: 'Roadmap · Post-TF', hu: 'HU03', title: 'Integración con fuentes GTFS en tiempo real de la ATU (Metropolitano y Línea 1)', author: 'J. Ramos', est: '8h' },
+      { col: 'todo', sprint: 'S5', id: 'Roadmap · Post-TF', hu: 'HU01-02', title: 'Autenticación federada Google OAuth2 para torneos interuniversitarios (.edu.pe)', author: 'R. Condor', est: '6h' },
+
+      // In Process (Continuous Evolution)
+      { col: 'inprocess', sprint: 'S5', id: 'T43 · RWD & UX', hu: 'HU03', title: 'Buscador autocompletable en vivo LimaPlacesService (OpenStreetMap Nominatim + 43 distritos)', author: 'J. Ramos', est: '7h' },
+      { col: 'inprocess', sprint: 'S5', id: 'T41 · Bitácora', hu: 'HU04-05', title: 'Sincronización de vista previa con CarbonEmissionService y ConfirmDialog al eliminar', author: 'D. Avalos', est: '7h' },
+      { col: 'inprocess', sprint: 'S5', id: 'T47 · Docs & Sync', hu: 'Transversal', title: 'Sincronización de repositorios separados (eco-commute y eco-commute-frontend) e informe final', author: 'R. Condor', est: '4h' },
+
+      // To Review (PRs #68 - #71)
+      { col: 'toreview', sprint: 'S5', id: 'T39 · Material UI', hu: 'Transversal', title: 'Migración de las 8 pantallas a Angular Material con tema verde de marca (PR #68)', author: 'D. Avalos', est: '8h' },
+      { col: 'toreview', sprint: 'S5', id: 'T40 · i18n ES/EN', hu: 'HU01-02', title: 'Diccionario real es_419/en_US, alternancia persistente y traducción completa', author: 'D. Avalos, J. Ramos', est: '8h' },
+      { col: 'toreview', sprint: 'S5', id: 'T45 · QA Suite', hu: 'Transversal', title: 'Suite Karma + Jasmine (15 specs, 62 tests) y JUnit 5 + MockMvc (108 tests, PR #70-#71)', author: 'D. Avalos', est: '8h' },
+      { col: 'toreview', sprint: 'S4', id: 'T38 · Validación', hu: 'Transversal', title: 'Entrevistas de validación (Segmentos 1 y 2) y evaluación de 10 heurísticas de Nielsen', author: 'P. Espinoza', est: '6h' },
+
+      // Done (All 47 Engineering Tasks T01-T47 across Sprints 1-5)
+      { col: 'done', sprint: 'S1', id: 'T01', hu: 'HU01 (5 SP)', title: 'Refinar DTO y validaciones de registro de usuario sobre la estructura base', author: 'R. Condor', est: '4h' },
+      { col: 'done', sprint: 'S1', id: 'T02', hu: 'HU01 (5 SP)', title: 'Completar el endpoint POST /api/v1/auth/register y su prueba básica con BCrypt', author: 'R. Condor', est: '6h' },
+      { col: 'done', sprint: 'S1', id: 'T03', hu: 'HU02 (5 SP)', title: 'Refinar y validar Spring Security, JWT Bearer stateless y filtros de autenticación', author: 'R. Condor', est: '8h' },
+      { col: 'done', sprint: 'S1', id: 'T04', hu: 'HU03 (8 SP)', title: 'Refinar e integrar la búsqueda de ruta y distancia con OSRM', author: 'J. Ramos', est: '8h' },
+      { col: 'done', sprint: 'S1', id: 'T05', hu: 'HU04 (5 SP)', title: 'Completar y ajustar entidades JPA y repositorios para viajes', author: 'J. Ramos', est: '6h' },
+      { col: 'done', sprint: 'S1', id: 'T06', hu: 'HU05 (5 SP)', title: 'Refinar y validar el servicio de cálculo de CO₂ (170 g/km) y reglas de puntos', author: 'J. Ramos', est: '6h' },
+      { col: 'done', sprint: 'S1', id: 'T07', hu: 'HU06 (3 SP)', title: 'Mejorar la actualización transaccional de puntos verdes al registrar un viaje', author: 'O. Alcocer', est: '5h' },
+      { col: 'done', sprint: 'S1', id: 'T08', hu: 'HU07 (8 SP)', title: 'Extender y ajustar el dashboard con KPIs, historial y evolución semanal', author: 'M. Mariños', est: '8h' },
+      { col: 'done', sprint: 'S1', id: 'T09', hu: 'HU08 (5 SP)', title: 'Mejorar el endpoint y la vista de ranking por distrito de Lima', author: 'P. Espinoza', est: '6h' },
+      { col: 'done', sprint: 'S1', id: 'T10', hu: 'HU09 (8 SP)', title: 'Refinar el prompt y el servicio de recomendación con IA (Google Gemini 2.5 Flash)', author: 'M. Mariños', est: '6h' },
+      { col: 'done', sprint: 'S1', id: 'T11', hu: 'HU10-11 (8 SP)', title: 'Completar y validar el sistema de desbloqueo automático de medallas por logros', author: 'O. Alcocer', est: '8h' },
+      { col: 'done', sprint: 'S1', id: 'T12', hu: 'General', title: 'Preparar capturas, pruebas funcionales y resumen de colaboración del Sprint 1', author: 'M. Mariños', est: '6h' },
+
+      { col: 'done', sprint: 'S2', id: 'T13', hu: 'HU01-02', title: 'Refactorizar controladores y acotar superficie de API con roles USER y ADMIN', author: 'R. Condor', est: '6h' },
+      { col: 'done', sprint: 'S2', id: 'T14', hu: 'HU03, 09', title: 'Corregir flag de optimización IA y fallback heurístico en rutas', author: 'M. Mariños', est: '5h' },
+      { col: 'done', sprint: 'S2', id: 'T15', hu: 'HU03', title: 'Pruebas de integración de rutas y motor OSRM (RoutingEngineServiceTest)', author: 'J. Ramos', est: '6h' },
+      { col: 'done', sprint: 'S2', id: 'T16', hu: 'HU04-05', title: 'Pruebas de integración de viajes y cálculo de CO₂ (CarbonEmissionServiceTest)', author: 'J. Ramos', est: '6h' },
+      { col: 'done', sprint: 'S2', id: 'T17', hu: 'HU06, 10-11', title: 'Validar consistencia de UserStats (@Version) y desbloqueo de UserBadge', author: 'O. Alcocer', est: '5h' },
+      { col: 'done', sprint: 'S2', id: 'T18', hu: 'HU08, 13', title: 'Integrar ranking distrital y catálogo de retos comunitarios', author: 'P. Espinoza', est: '6h' },
+      { col: 'done', sprint: 'S2', id: 'T19', hu: 'HU12, 14', title: 'Pruebas de integración de recompensas, canjes y CRUD administrativo', author: 'D. Avalos', est: '6h' },
+      { col: 'done', sprint: 'S2', id: 'T20', hu: 'Landing', title: 'Actualizar capturas y calculadora interactiva de la Landing Page en GitHub Pages', author: 'M. Mariños', est: '5h' },
+      { col: 'done', sprint: 'S2', id: 'T21', hu: 'DevOps', title: 'Verificar pipeline CI/CD en Render con PostgreSQL 16 y perfil prod', author: 'R. Condor', est: '4h' },
+      { col: 'done', sprint: 'S2', id: 'T22', hu: 'QA', title: 'Ejecutar suite de pruebas automatizadas en verde y sincronizar informe TP', author: 'M. Mariños', est: '5h' },
+
+      { col: 'done', sprint: 'S3', id: 'T23', hu: 'Transversal', title: 'Configurar arquitectura SPA en Angular 18 (app.config.ts, app.routes.ts, Material)', author: 'M. Mariños', est: '6h' },
+      { col: 'done', sprint: 'S3', id: 'T24', hu: 'HU01-02', title: 'Implementar I18nService (es_419/en_US), AuthService, authInterceptor y Guards', author: 'R. Condor', est: '6h' },
+      { col: 'done', sprint: 'S3', id: 'T25', hu: 'HU01-02', title: 'Desarrollar AuthComponent (/login) con validación, registro y acceso demo 1-clic', author: 'R. Condor', est: '6h' },
+      { col: 'done', sprint: 'S3', id: 'T26', hu: 'HU03, 09', title: 'Desarrollar RoutesPlannerComponent (/routes) con mapa Leaflet y tarjetas Gemini', author: 'J. Ramos', est: '8h' },
+      { col: 'done', sprint: 'S3', id: 'T27', hu: 'HU04-05', title: 'Extender TripController para edición (PUT) y eliminación (DELETE) con recálculo CO₂', author: 'J. Ramos', est: '6h' },
+      { col: 'done', sprint: 'S3', id: 'T28', hu: 'HU04-05', title: 'Desarrollar TripsComponent (/trips) con calculadora en vivo y tabla CRUD completa', author: 'O. Alcocer', est: '7h' },
+      { col: 'done', sprint: 'S3', id: 'T29', hu: 'HU07', title: 'Desarrollar DashboardComponent (/dashboard) con KPIs, evolución diaria e IA', author: 'M. Mariños', est: '7h' },
+      { col: 'done', sprint: 'S3', id: 'T30', hu: 'HU04', title: 'Ampliar suite de pruebas de controladores para edición y eliminación de viajes', author: 'P. Espinoza', est: '5h' },
+
+      { col: 'done', sprint: 'S4', id: 'T31', hu: 'HU06, 10-11', title: 'Desarrollar GamificationComponent (/gamification) con barra de nivel y 6 medallas', author: 'O. Alcocer', est: '7h' },
+      { col: 'done', sprint: 'S4', id: 'T32', hu: 'HU08', title: 'Desarrollar LeaderboardComponent (/leaderboard) con filtro distrital y ranking Lima', author: 'P. Espinoza', est: '6h' },
+      { col: 'done', sprint: 'S4', id: 'T33', hu: 'HU14', title: 'Desarrollar RewardsComponent (/rewards) con canje y cupones ECO-XXXXXX', author: 'D. Avalos', est: '6h' },
+      { col: 'done', sprint: 'S4', id: 'T34', hu: 'HU12, 13', title: 'Desarrollar AdminComponent (/admin) para CRUD de recompensas y retos (ROLE_ADMIN)', author: 'D. Avalos', est: '7h' },
+      { col: 'done', sprint: 'S4', id: 'T35', hu: 'HU01', title: 'Desarrollar TermsComponent (/terms), auditoría WCAG 2.1 AA y resiliencia 0ms', author: 'M. Mariños', est: '5h' },
+      { col: 'done', sprint: 'S4', id: 'T36', hu: 'Transversal', title: 'Exponer los 34 endpoints en OpenAPI 3.0 / Swagger UI y 108 pruebas en verde', author: 'R. Condor', est: '6h' },
+      { col: 'done', sprint: 'S4', id: 'T37', hu: 'Transversal', title: 'Compilar bundle de producción Angular 18 y desplegar en GitHub Pages y Render', author: 'R. Condor', est: '6h' },
+      { col: 'done', sprint: 'S4', id: 'T38', hu: 'Transversal', title: 'Conducir entrevistas de validación (Segmentos 1 y 2) y evaluación heurística', author: 'P. Espinoza', est: '6h' },
+
+      { col: 'done', sprint: 'S5', id: 'T39', hu: 'Transversal', title: 'Migrar pantallas a Angular Material con tema verde de marca', author: 'D. Avalos', est: '8h' },
+      { col: 'done', sprint: 'S5', id: 'T40', hu: 'HU01-02', title: 'Diccionario real es_419/en_US, alternancia persistente y traducción completa', author: 'D. Avalos, J. Ramos', est: '8h' },
+      { col: 'done', sprint: 'S5', id: 'T41', hu: 'HU04-05', title: 'Filtros de bitácora por medio y periodo, contador X de Y y animación de puntos', author: 'D. Avalos, J. Ramos', est: '7h' },
+      { col: 'done', sprint: 'S5', id: 'T42', hu: 'HU07', title: 'Resumen semanal en Mi Impacto (total, mejor día, promedio y días activos)', author: 'D. Avalos', est: '5h' },
+      { col: 'done', sprint: 'S5', id: 'T43', hu: 'Transversal', title: 'Responsive Web Design en móviles (375px), tablets (768px) y escritorio', author: 'J. Ramos', est: '7h' },
+      { col: 'done', sprint: 'S5', id: 'T44', hu: 'Transversal', title: 'Accesibilidad WCAG 2.1 AA: aria-pressed, foco visible y contraste en modo oscuro', author: 'D. Avalos, J. Ramos', est: '5h' },
+      { col: 'done', sprint: 'S5', id: 'T45', hu: 'Transversal', title: 'Suite Karma + Jasmine: 15 archivos spec con 62 casos automatizados en verde', author: 'D. Avalos', est: '8h' },
+      { col: 'done', sprint: 'S5', id: 'T46', hu: 'Transversal', title: 'Landing: animaciones, pie rediseñado, Open Graph y términos legales en i18n', author: 'O. Alcocer, J. Ramos', est: '6h' },
+      { col: 'done', sprint: 'S5', id: 'T47', hu: 'Transversal', title: 'Documentar el frontend, buscador OpenStreetMap Lima y sincronizar informe final', author: 'D. Avalos, R. Condor', est: '4h' }
+    ];
+
+    function renderBoard(sprintFilter) {
+      const cols = ['todo', 'inprocess', 'toreview', 'done'];
+      cols.forEach(c => {
+        const listEl = document.getElementById('list-' + c);
+        const countEl = document.getElementById('count-' + c);
+        const items = TASKS.filter(t => t.col === c && (sprintFilter === 'ALL' || t.sprint === sprintFilter));
+        countEl.textContent = items.length;
+        listEl.innerHTML = items.map(t => `
+          <article class="card ${c}">
+            <div class="card-top">
+              <span class="card-id">${t.id} · ${t.hu}</span>
+              <span class="card-author">${t.author}</span>
+            </div>
+            <div class="card-title">${t.title}</div>
+            <div class="card-meta">
+              <span>${t.sprint}</span>
+              <span class="est-tag">Est: ${t.est}</span>
+            </div>
+          </article>
+        `).join('');
+      });
+    }
+
+    function filterSprint(sp, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderBoard(sp);
+    }
+
+    renderBoard('ALL');
+  </script>
+</body>
+</html>
