@@ -1,0 +1,788 @@
+{
+  "POST /api/v1/auth/login": {
+    "request": {
+      "email": "demo@ecocommute.org",
+      "password": "Demo123!"
+    },
+    "response": {
+      "token": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkZW1vQGVjb2NvbW11dGUub3JnIn0.firma-de-ejemplo",
+      "tokenType": "Bearer",
+      "id": "d66d7af1-1534-4c43-8fe9-1e8ac168cd70",
+      "email": "demo@ecocommute.org",
+      "fullName": "Elena Rios",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=elena",
+      "role": "ROLE_USER",
+      "currentPoints": 100,
+      "currentLevel": 2,
+      "streakDays": 1
+    }
+  },
+  "POST /api/v1/auth/register": {
+    "request": {
+      "email": "ana.torres@correo.pe",
+      "password": "Clave2026",
+      "fullName": "Ana Torres",
+      "hasBicycle": true,
+      "maxWalkingMinutes": 20
+    },
+    "response": {
+      "token": "eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJkZW1vQGVjb2NvbW11dGUub3JnIn0.firma-de-ejemplo",
+      "tokenType": "Bearer",
+      "id": "d66d7af1-1534-4c43-8fe9-1e8ac168cd70",
+      "email": "ana.torres@correo.pe",
+      "fullName": "Ana Torres",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=elena",
+      "role": "ROLE_USER",
+      "currentPoints": 50,
+      "currentLevel": 1,
+      "streakDays": 0
+    }
+  },
+  "GET /api/v1/users/me": {
+    "response": {
+      "id": "d66d7af1-1534-4c43-8fe9-1e8ac168cd70",
+      "email": "demo@ecocommute.org",
+      "fullName": "Elena Rios",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=elena",
+      "role": "ROLE_USER",
+      "currentPoints": 100,
+      "currentLevel": 2,
+      "streakDays": 1,
+      "hasBicycle": true,
+      "maxWalkingMinutes": 20,
+      "totalCo2SavedKg": 3.145,
+      "totalDistanceKm": 18.5,
+      "totalTrips": 4,
+      "totalCaloriesBurned": 656,
+      "treesEquivalent": 0.14295454545454545,
+      "badges": [
+        {
+          "id": 1,
+          "code": "FIRST_STEP",
+          "title": "Primer Paso Verde",
+          "description": "Completaste tu primer viaje sostenible en EcoCommute",
+          "iconEmoji": "🌱",
+          "awardedAt": "2026-11-29T16:08:19.949914"
+        }
+      ]
+    }
+  },
+  "GET /api/v1/trips/history": {
+    "response": {
+      "content": [
+        {
+          "id": "51425f9c-c9a9-4265-90b1-aff6e4681c70",
+          "transportMode": "BICYCLE",
+          "modeDisplayName": "Bicicleta",
+          "originName": "Av. Salaverry",
+          "originLat": -12.085,
+          "originLng": -77.045,
+          "destinationName": "Malecón de la Reserva",
+          "destinationLat": -12.131,
+          "destinationLng": -77.029,
+          "distanceKm": 6.8,
+          "durationMinutes": 20,
+          "baselineCo2Grams": 1156.0,
+          "co2EmittedGrams": 0.0,
+          "co2SavedGrams": 1156.0,
+          "caloriesBurned": 238,
+          "pointsEarned": 36,
+          "suspicious": false,
+          "suspiciousReason": null,
+          "completedAt": "2026-11-29T16:08:21.949819"
+        },
+        {
+          "id": "6f93200b-fdf9-45f6-b1ca-d8d57af91b35",
+          "transportMode": "WALKING",
+          "modeDisplayName": "Caminata",
+          "originName": "Parque Kennedy",
+          "originLat": -12.1215,
+          "originLng": -77.0298,
+          "destinationName": "Café Verde Miraflores",
+          "destinationLat": -12.128,
+          "destinationLng": -77.031,
+          "distanceKm": 1.6,
+          "durationMinutes": 18,
+          "baselineCo2Grams": 272.0,
+          "co2EmittedGrams": 0.0,
+          "co2SavedGrams": 272.0,
+          "caloriesBurned": 64,
+          "pointsEarned": 9,
+          "suspicious": false,
+          "suspiciousReason": null,
+          "completedAt": "2026-11-29T16:08:21.253406"
+        }
+      ],
+      "pageable": {
+        "pageNumber": 0,
+        "pageSize": 10,
+        "sort": {
+          "empty": false,
+          "sorted": true,
+          "unsorted": false
+        },
+        "offset": 0,
+        "paged": true,
+        "unpaged": false
+      },
+      "last": true,
+      "totalElements": 4,
+      "totalPages": 1,
+      "first": true,
+      "size": 10,
+      "number": 0,
+      "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+      },
+      "numberOfElements": 4,
+      "empty": false
+    }
+  },
+  "GET /api/v1/dashboard/summary": {
+    "response": {
+      "userId": "d66d7af1-1534-4c43-8fe9-1e8ac168cd70",
+      "fullName": "Elena Rios",
+      "email": "demo@ecocommute.org",
+      "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=elena",
+      "totalCo2SavedKg": 3.145,
+      "totalDistanceKm": 18.5,
+      "totalTrips": 4,
+      "currentPoints": 100,
+      "currentLevel": 2,
+      "totalCaloriesBurned": 656,
+      "treesEquivalent": 0.14295454545454545,
+      "weeklyTrend": [
+        {
+          "dayOfWeek": "lun",
+          "co2SavedGrams": 0.0
+        },
+        {
+          "dayOfWeek": "mar",
+          "co2SavedGrams": 0.0
+        }
+      ],
+      "tripsByMode": {
+        "WALKING": 1,
+        "BICYCLE": 3
+      },
+      "recentBadges": [
+        {
+          "id": 1,
+          "code": "FIRST_STEP",
+          "title": "Primer Paso Verde",
+          "description": "Completaste tu primer viaje sostenible en EcoCommute",
+          "iconEmoji": "🌱",
+          "unlocked": true,
+          "progressPercent": 100
+        },
+        {
+          "id": 2,
+          "code": "BIKE_CHAMP",
+          "title": "Ciclista Urbano",
+          "description": "Ahorraste tus primeros 5 kg de CO₂ pedaleando",
+          "iconEmoji": "🚲",
+          "unlocked": false,
+          "progressPercent": 63
+        }
+      ]
+    }
+  },
+  "GET /api/v1/dashboard/community-impact": {
+    "response": {
+      "totalCo2SavedTons": 0.03383,
+      "totalCleanKm": 199.0,
+      "totalTrips": 19,
+      "totalActiveUsers": 7,
+      "totalTreesEquivalent": 1.5539733578318786
+    }
+  },
+  "GET /api/v1/gamification/stats": {
+    "response": {
+      "totalTrips": 4,
+      "totalCo2SavedKg": 3.145,
+      "streakDays": 1,
+      "totalDistanceKm": 18.5,
+      "currentPoints": 100
+    }
+  },
+  "GET /api/v1/gamification/milestones": {
+    "response": {
+      "currentPoints": 100,
+      "currentLevel": 2,
+      "nextMilestonePoints": 300,
+      "progressPercentage": 33
+    }
+  },
+  "GET /api/v1/gamification/badges": {
+    "response": [
+      {
+        "id": 1,
+        "code": "FIRST_STEP",
+        "title": "Primer Paso Verde",
+        "description": "Completaste tu primer viaje sostenible en EcoCommute",
+        "iconEmoji": "🌱",
+        "unlocked": true,
+        "progressPercent": 100
+      },
+      {
+        "id": 2,
+        "code": "BIKE_CHAMP",
+        "title": "Ciclista Urbano",
+        "description": "Ahorraste tus primeros 5 kg de CO₂ pedaleando",
+        "iconEmoji": "🚲",
+        "unlocked": false,
+        "progressPercent": 63
+      }
+    ]
+  },
+  "GET /api/v1/gamification/badges/catalog": {
+    "response": [
+      {
+        "id": 1,
+        "code": "FIRST_STEP",
+        "title": "Primer Paso Verde",
+        "description": "Completaste tu primer viaje sostenible en EcoCommute",
+        "iconUrl": null,
+        "iconEmoji": "🌱",
+        "requiredPoints": 10,
+        "requiredCo2SavedKg": 0.0,
+        "requiredStreakDays": 0,
+        "requiredTrips": 1
+      },
+      {
+        "id": 2,
+        "code": "BIKE_CHAMP",
+        "title": "Ciclista Urbano",
+        "description": "Ahorraste tus primeros 5 kg de CO₂ pedaleando",
+        "iconUrl": null,
+        "iconEmoji": "🚲",
+        "requiredPoints": 50,
+        "requiredCo2SavedKg": 5.0,
+        "requiredStreakDays": 0,
+        "requiredTrips": 3
+      }
+    ]
+  },
+  "GET /api/v1/leaderboard": {
+    "response": [
+      {
+        "userId": "41f7fd2b-37bf-4618-a0c6-51b7f0bb3787",
+        "fullName": "Sofia Morales",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=sofia",
+        "district": "Surco",
+        "totalCo2SavedKg": 12.325,
+        "currentPoints": 390,
+        "tripsCount": 5,
+        "streakDays": 1,
+        "rank": 1
+      },
+      {
+        "userId": "489774f6-dec2-4a4e-b451-d21614c4bdd7",
+        "fullName": "Mateo Silva",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=mateo",
+        "district": "Lince",
+        "totalCo2SavedKg": 12.239999999999998,
+        "currentPoints": 384,
+        "tripsCount": 6,
+        "streakDays": 1,
+        "rank": 2
+      }
+    ]
+  },
+  "GET /api/v1/leaderboard/users": {
+    "response": [
+      {
+        "userId": "41f7fd2b-37bf-4618-a0c6-51b7f0bb3787",
+        "fullName": "Sofia Morales",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=sofia",
+        "district": "Surco",
+        "totalCo2SavedKg": 12.325,
+        "currentPoints": 390,
+        "tripsCount": 5,
+        "streakDays": 1,
+        "rank": 1
+      },
+      {
+        "userId": "489774f6-dec2-4a4e-b451-d21614c4bdd7",
+        "fullName": "Mateo Silva",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=mateo",
+        "district": "Lince",
+        "totalCo2SavedKg": 12.239999999999998,
+        "currentPoints": 384,
+        "tripsCount": 6,
+        "streakDays": 1,
+        "rank": 2
+      }
+    ]
+  },
+  "GET /api/v1/leaderboard/districts": {
+    "response": [
+      {
+        "userId": "41f7fd2b-37bf-4618-a0c6-51b7f0bb3787",
+        "fullName": "Sofia Morales",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=sofia",
+        "district": "Surco",
+        "totalCo2SavedKg": 12.325,
+        "currentPoints": 390,
+        "tripsCount": 5,
+        "streakDays": 1,
+        "rank": 1
+      },
+      {
+        "userId": "489774f6-dec2-4a4e-b451-d21614c4bdd7",
+        "fullName": "Mateo Silva",
+        "avatarUrl": "https://api.dicebear.com/7.x/bottts/svg?seed=mateo",
+        "district": "Lince",
+        "totalCo2SavedKg": 12.239999999999998,
+        "currentPoints": 384,
+        "tripsCount": 6,
+        "streakDays": 1,
+        "rank": 2
+      }
+    ]
+  },
+  "GET /api/v1/leaderboard/districts/summary": {
+    "response": {
+      "totalRankedUsers": 7,
+      "activeDistricts": [
+        "Barranco",
+        "Breña"
+      ],
+      "activeDistrictsCount": 6
+    }
+  },
+  "GET /api/v1/rewards": {
+    "response": [
+      {
+        "id": 1,
+        "code": "COFFEE_50",
+        "title": "Café de cortesía",
+        "description": "Un café gratis en una cafetería aliada del distrito",
+        "pointsCost": 50,
+        "iconEmoji": "☕",
+        "iconUrl": null,
+        "active": true
+      },
+      {
+        "id": 2,
+        "code": "BIKE_HOUR",
+        "title": "Alquiler de bicicleta",
+        "description": "Una hora de bicicleta compartida sin costo",
+        "pointsCost": 120,
+        "iconEmoji": "🚲",
+        "iconUrl": null,
+        "active": true
+      }
+    ]
+  },
+  "GET /api/v1/redemptions": {
+    "response": []
+  },
+  "GET /api/v1/challenges": {
+    "response": [
+      {
+        "id": 1,
+        "title": "Setiembre sin auto",
+        "description": "Completa todos tus traslados sin usar auto particular",
+        "goalValue": 50,
+        "goalUnit": "kg_co2",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "active": true
+      },
+      {
+        "id": 2,
+        "title": "Reto bicicleta semanal",
+        "description": "Acumula kilómetros pedaleando durante la semana",
+        "goalValue": 40,
+        "goalUnit": "km",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-07",
+        "active": true
+      }
+    ]
+  },
+  "GET /health": {
+    "response": {
+      "status": "UP",
+      "service": "ecocommute-backend",
+      "timestamp": "2026-11-29T15:38:51Z"
+    }
+  },
+  "GET /api/v1/rewards/{id}": {
+    "response": {
+      "id": 1,
+      "code": "COFFEE_50",
+      "title": "Café de cortesía",
+      "description": "Un café gratis en una cafetería aliada del distrito",
+      "pointsCost": 50,
+      "iconEmoji": "☕",
+      "iconUrl": null,
+      "active": true
+    }
+  },
+  "GET /api/v1/challenges/{id}": {
+    "response": {
+      "id": 1,
+      "title": "Setiembre sin auto",
+      "description": "Completa todos tus traslados sin usar auto particular",
+      "goalValue": 50,
+      "goalUnit": "kg_co2",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30",
+      "active": true
+    }
+  },
+  "GET /api/v1/admin/rewards": {
+    "response": [
+      {
+        "id": 1,
+        "code": "COFFEE_50",
+        "title": "Café de cortesía",
+        "description": "Un café gratis en una cafetería aliada del distrito",
+        "pointsCost": 50,
+        "iconEmoji": "☕",
+        "iconUrl": null,
+        "active": true
+      },
+      {
+        "id": 2,
+        "code": "BIKE_HOUR",
+        "title": "Alquiler de bicicleta",
+        "description": "Una hora de bicicleta compartida sin costo",
+        "pointsCost": 120,
+        "iconEmoji": "🚲",
+        "iconUrl": null,
+        "active": true
+      }
+    ]
+  },
+  "GET /api/v1/admin/challenges": {
+    "response": [
+      {
+        "id": 1,
+        "title": "Setiembre sin auto",
+        "description": "Completa todos tus traslados sin usar auto particular",
+        "goalValue": 50,
+        "goalUnit": "kg_co2",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-30",
+        "active": true
+      },
+      {
+        "id": 2,
+        "title": "Reto bicicleta semanal",
+        "description": "Acumula kilómetros pedaleando durante la semana",
+        "goalValue": 40,
+        "goalUnit": "km",
+        "periodStart": "2026-11-01",
+        "periodEnd": "2026-11-07",
+        "active": true
+      }
+    ]
+  },
+  "GET /api/v1/dashboard/recommendations": {
+    "response": {
+      "title": "Corredor Verde Optimizado con IA",
+      "recommendation": "Ya evitaste 3.15 kg de CO2 en 4 viajes (18.5 km). Mantener tu racha diaria en horas valle te da hasta 50% mas de EcoPuntos por viaje.",
+      "advisor": "Asesor heuristico EcoCommute"
+    }
+  },
+  "POST /api/v1/trips": {
+    "request": {
+      "transportMode": "BICYCLE",
+      "originName": "Parque Kennedy, Miraflores",
+      "originLat": -12.1215,
+      "originLng": -77.0298,
+      "destinationName": "Plaza de Barranco",
+      "destinationLat": -12.1464,
+      "destinationLng": -77.0219,
+      "distanceKm": 4.5,
+      "durationMinutes": 17
+    },
+    "response": {
+      "id": "51425f9c-c9a9-4265-90b1-aff6e4681c70",
+      "transportMode": "BICYCLE",
+      "modeDisplayName": "Bicicleta",
+      "originName": "Av. Salaverry",
+      "originLat": -12.085,
+      "originLng": -77.045,
+      "destinationName": "Malecón de la Reserva",
+      "destinationLat": -12.131,
+      "destinationLng": -77.029,
+      "distanceKm": 6.8,
+      "durationMinutes": 20,
+      "baselineCo2Grams": 1156.0,
+      "co2EmittedGrams": 0.0,
+      "co2SavedGrams": 1156.0,
+      "caloriesBurned": 238,
+      "pointsEarned": 36,
+      "suspicious": false,
+      "suspiciousReason": null,
+      "completedAt": "2026-11-29T16:08:21.949819"
+    }
+  },
+  "PUT /api/v1/trips/{tripId}": {
+    "request": {
+      "transportMode": "BICYCLE",
+      "originName": "Parque Kennedy, Miraflores",
+      "originLat": -12.1215,
+      "originLng": -77.0298,
+      "destinationName": "Plaza de Barranco",
+      "destinationLat": -12.1464,
+      "destinationLng": -77.0219,
+      "distanceKm": 4.5,
+      "durationMinutes": 17
+    },
+    "response": {
+      "id": "51425f9c-c9a9-4265-90b1-aff6e4681c70",
+      "transportMode": "BICYCLE",
+      "modeDisplayName": "Bicicleta",
+      "originName": "Av. Salaverry",
+      "originLat": -12.085,
+      "originLng": -77.045,
+      "destinationName": "Malecón de la Reserva",
+      "destinationLat": -12.131,
+      "destinationLng": -77.029,
+      "distanceKm": 6.8,
+      "durationMinutes": 20,
+      "baselineCo2Grams": 1156.0,
+      "co2EmittedGrams": 0.0,
+      "co2SavedGrams": 1156.0,
+      "caloriesBurned": 238,
+      "pointsEarned": 36,
+      "suspicious": false,
+      "suspiciousReason": null,
+      "completedAt": "2026-11-29T16:08:21.949819"
+    }
+  },
+  "GET /api/v1/trips/{tripId}": {
+    "response": {
+      "id": "51425f9c-c9a9-4265-90b1-aff6e4681c70",
+      "transportMode": "BICYCLE",
+      "modeDisplayName": "Bicicleta",
+      "originName": "Av. Salaverry",
+      "originLat": -12.085,
+      "originLng": -77.045,
+      "destinationName": "Malecón de la Reserva",
+      "destinationLat": -12.131,
+      "destinationLng": -77.029,
+      "distanceKm": 6.8,
+      "durationMinutes": 20,
+      "baselineCo2Grams": 1156.0,
+      "co2EmittedGrams": 0.0,
+      "co2SavedGrams": 1156.0,
+      "caloriesBurned": 238,
+      "pointsEarned": 36,
+      "suspicious": false,
+      "suspiciousReason": null,
+      "completedAt": "2026-11-29T16:08:21.949819"
+    }
+  },
+  "DELETE /api/v1/trips/{tripId}": {},
+  "POST /api/v1/routes/plan": {
+    "request": {
+      "origin": {
+        "latitude": -12.1215,
+        "longitude": -77.0298
+      },
+      "destination": {
+        "latitude": -12.1464,
+        "longitude": -77.0219
+      },
+      "selectedProfile": "BICYCLE",
+      "enableAiOptimization": true
+    },
+    "response": {
+      "baselineCarRoute": {
+        "id": "route-baseline-car",
+        "title": "🚗 Auto / Vehículo Convencional (Línea Base)",
+        "mode": "CAR_SOLO",
+        "modeDisplayName": "Vehículo / Auto Convencional",
+        "distanceKm": 4.52,
+        "durationMinutes": 8,
+        "co2EmittedGrams": 769,
+        "co2SavedGrams": 0,
+        "potentialPoints": 0,
+        "caloriesBurned": 0,
+        "isAiRecommended": false,
+        "aiInsight": null,
+        "pathCoordinates": [
+          [
+            -12.121456,
+            -77.029882
+          ],
+          [
+            -12.121578,
+            -77.029951
+          ],
+          [
+            -12.122013,
+            -77.030194
+          ]
+        ],
+        "summary": "Ruta vehicular estándar directa por avenidas principales."
+      },
+      "standardProfileRoute": {
+        "id": "route-standard-direct",
+        "title": "🚲 Bicicleta (Ruta Directa)",
+        "mode": "BICYCLE",
+        "modeDisplayName": "Bicicleta",
+        "distanceKm": 4.52,
+        "durationMinutes": 17,
+        "co2EmittedGrams": 0,
+        "co2SavedGrams": 769,
+        "potentialPoints": 24,
+        "caloriesBurned": 158,
+        "isAiRecommended": false,
+        "aiInsight": null,
+        "pathCoordinates": [
+          [
+            -12.121456,
+            -77.029882
+          ],
+          [
+            -12.121578,
+            -77.029951
+          ],
+          [
+            -12.122013,
+            -77.030194
+          ]
+        ],
+        "summary": "Ruta directa sobre la red vial de la ciudad."
+      },
+      "aiGreenCorridorRoute": {
+        "id": "route-ai-green-corridor",
+        "title": "🌿 Corredor Verde Optimizado con IA",
+        "mode": "BICYCLE",
+        "modeDisplayName": "Bicicleta",
+        "distanceKm": 4.59,
+        "durationMinutes": 18,
+        "co2EmittedGrams": 0,
+        "co2SavedGrams": 769,
+        "potentialPoints": 34,
+        "caloriesBurned": 160,
+        "isAiRecommended": true,
+        "aiInsight": {
+          "greenScore": 95,
+          "safetyRating": 90,
+          "shadeTreeCoveragePercent": 65.0,
+          "cyclingInfrastructureQuality": "Óptima con ciclovías",
+          "healthBenefitSummary": "160 kcal quemadas",
+          "treesEquivalentFraction": 0.03530408819476344,
+          "ecoReasoning": "Corredor Verde Optimizado con IA\nRuta de 4.6 km (18 min) recomendada fuera de hora punta. Ahorra 0.77 kg de CO2 frente a un auto convencional."
+        },
+        "pathCoordinates": [
+          [
+            -12.121456,
+            -77.029882
+          ],
+          [
+            -12.121351,
+            -77.029823
+          ],
+          [
+            -12.121261,
+            -77.029772
+          ]
+        ],
+        "summary": "Corredor seleccionado por menor exposición a tráfico y mejor infraestructura."
+      },
+      "recommendedRouteId": "route-ai-green-corridor"
+    }
+  },
+  "POST /api/v1/rewards/{rewardId}/redeem": {
+    "response": {
+      "redemption": null
+    }
+  },
+  "POST /api/v1/admin/rewards": {
+    "request": {
+      "code": "BICI_LIMA_1H",
+      "title": "1 hora gratis en bicicleta compartida",
+      "description": "Cupon canjeable en estaciones de bicicleta compartida de Miraflores y San Isidro.",
+      "pointsCost": 120,
+      "iconEmoji": "bike",
+      "iconUrl": null,
+      "active": true
+    },
+    "response": {
+      "id": 1,
+      "code": "COFFEE_50",
+      "title": "Café de cortesía",
+      "description": "Un café gratis en una cafetería aliada del distrito",
+      "pointsCost": 50,
+      "iconEmoji": "☕",
+      "iconUrl": null,
+      "active": true
+    }
+  },
+  "PUT /api/v1/admin/rewards/{id}": {
+    "request": {
+      "code": "BICI_LIMA_1H",
+      "title": "1 hora gratis en bicicleta compartida",
+      "description": "Cupon canjeable en estaciones de bicicleta compartida de Miraflores y San Isidro.",
+      "pointsCost": 120,
+      "iconEmoji": "bike",
+      "iconUrl": null,
+      "active": true
+    },
+    "response": {
+      "id": 1,
+      "code": "COFFEE_50",
+      "title": "Café de cortesía",
+      "description": "Un café gratis en una cafetería aliada del distrito",
+      "pointsCost": 50,
+      "iconEmoji": "☕",
+      "iconUrl": null,
+      "active": true
+    }
+  },
+  "DELETE /api/v1/admin/rewards/{id}": {},
+  "POST /api/v1/admin/challenges": {
+    "request": {
+      "title": "Semana sin auto",
+      "description": "Registra 5 viajes en bicicleta o caminando durante la semana.",
+      "goalValue": 5,
+      "goalUnit": "viajes",
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-07",
+      "active": true
+    },
+    "response": {
+      "id": 1,
+      "title": "Setiembre sin auto",
+      "description": "Completa todos tus traslados sin usar auto particular",
+      "goalValue": 50,
+      "goalUnit": "kg_co2",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30",
+      "active": true
+    }
+  },
+  "PUT /api/v1/admin/challenges/{id}": {
+    "request": {
+      "title": "Semana sin auto",
+      "description": "Registra 5 viajes en bicicleta o caminando durante la semana.",
+      "goalValue": 5,
+      "goalUnit": "viajes",
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-07",
+      "active": true
+    },
+    "response": {
+      "id": 1,
+      "title": "Setiembre sin auto",
+      "description": "Completa todos tus traslados sin usar auto particular",
+      "goalValue": 50,
+      "goalUnit": "kg_co2",
+      "periodStart": "2026-11-01",
+      "periodEnd": "2026-11-30",
+      "active": true
+    }
+  },
+  "DELETE /api/v1/admin/challenges/{id}": {}
+}
