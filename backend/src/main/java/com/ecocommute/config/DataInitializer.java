@@ -102,10 +102,10 @@ public class DataInitializer implements CommandLineRunner {
     private void initChallenges() {
         if (challengeRepository.count() == 0) {
             challengeRepository.saveAll(List.of(
-                    new Challenge("Setiembre sin auto", "Completa todos tus traslados sin usar auto particular",
+                    new Challenge("Noviembre sin auto", "Completa todos tus traslados sin usar auto particular",
                             50, "kg_co2", LocalDate.now().withDayOfMonth(1), LocalDate.now().withDayOfMonth(1).plusMonths(1).minusDays(1)),
                     new Challenge("Reto bicicleta semanal", "Acumula kilómetros pedaleando durante la semana",
-                            40, "km", LocalDate.now().withDayOfMonth(1), LocalDate.now().withDayOfMonth(1).plusWeeks(1).minusDays(1)),
+                            40, "km", LocalDate.now().withDayOfMonth(1), LocalDate.now().withDayOfMonth(1).plusMonths(1).minusDays(1)),
                     new Challenge("10 viajes sostenibles", "Registra diez viajes a pie o en bicicleta",
                             10, "trips", LocalDate.now().withDayOfMonth(1), LocalDate.now().withDayOfMonth(1).plusMonths(1).minusDays(1))
             ));
