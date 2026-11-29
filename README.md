@@ -38,7 +38,7 @@ EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad 
 ## 🏗️ Arquitectura Implementada (Backend)
 
 - **Backend RESTful API (`backend/`):** Java 21 + Spring Boot 3.3.3 + Spring Security (JWT stateless + RBAC `@PreAuthorize`) + Spring Data JPA / Hibernate + Bean Validation + 35 operaciones documentadas en OpenAPI 3.0 / Swagger UI.
-- **Base de Datos (`database/`):** PostgreSQL 16 en producción (Render Managed PostgreSQL) y H2 en memoria para la suite de 108 pruebas automatizadas. El perfil `prod` se activa solo cuando el entorno define `DB_HOST` o `SPRING_DATASOURCE_URL`; sin base configurada arranca el perfil `local` con H2 (la consola H2 queda apagada dentro del contenedor Docker).
+- **Base de Datos (`database/`):** PostgreSQL 16 en producción (Render Managed PostgreSQL) y H2 en memoria para la suite de 128 pruebas automatizadas. El perfil `prod` se activa solo cuando el entorno define `DB_HOST` o `SPRING_DATASOURCE_URL`; sin base configurada arranca el perfil `local` con H2 (la consola H2 queda apagada dentro del contenedor Docker).
 - **Servicios Externos:** Ruteo geoespacial con **OSRM** (con fallback geodésico Haversine) e inteligencia artificial generativa con **Google Gemini (`gemini-2.5-flash`, configurable con `GEMINI_MODEL`)** y **OpenAI** como segunda opción, ambos con fallback heurístico determinista si no hay API key o el servicio falla.
 - **Frontend:** Separado en el repositorio independiente [`lappwv/eco-commute-frontend`](https://github.com/lappwv/eco-commute-frontend) (copia inicial en [`paulollito29-sketch/eco-commute-frontend`](https://github.com/paulollito29-sketch/eco-commute-frontend)), desplegado en Vercel ([https://eco-commute-frontend.vercel.app/](https://eco-commute-frontend.vercel.app/)) y GitHub Pages ([https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/)).
 
@@ -47,7 +47,7 @@ EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad 
 ## 📁 Estructura del Repositorio
 
 ```text
-backend/                 API RESTful en Spring Boot 3.3.3 (Java 21) con 35 operaciones REST y 108 tests automatizados
+backend/                 API RESTful en Spring Boot 3.3.3 (Java 21) con 35 operaciones REST y 128 tests automatizados
 database/                Esquema DDL y scripts SQL para PostgreSQL
 docs/                    Product Backlog priorizado por valor de negocio, tableros de Sprints 1–4 y documentación
 assets/                  Recursos gráficos del informe y diagramas de arquitectura
@@ -58,7 +58,7 @@ render.yaml              Blueprint de infraestructura como código (Backend Dock
 
 ## ✅ Verificación y Ejecución Local
 
-### 1. Backend (Spring Boot 3 + 108 Tests Automatizados)
+### 1. Backend (Spring Boot 3 + 128 Tests Automatizados)
 
 Requiere **JDK 21** (con JDK 17 no compila). Verifica con `java -version` o define `JAVA_HOME` apuntando a un JDK 21.
 
