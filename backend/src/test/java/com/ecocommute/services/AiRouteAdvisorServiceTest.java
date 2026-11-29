@@ -131,5 +131,22 @@ class AiRouteAdvisorServiceTest {
         assertNull(advisorService.extractOpenAiText(Map.of()));
         assertNull(advisorService.extractOpenAiText(Map.of("choices", List.of())));
     }
-}
 
+    @Test
+    @DisplayName("HU09 - Sin API keys la recomendacion del dashboard usa los datos reales del usuario")
+    void dashboardRecommendationUsesUserData() {
+        Map<String, String> tip = advisorService.generateDashboardRecommendation(
+                "Elena", 18.5, 3.15, 4, Map.of("BICYCLE", 3L, "WALKING", 1L));
+        assertEquals("Asesor heuristico EcoCommute", tip.get("advisor"));
+        assertTrue(tip.get("recommendation").contains("3.15 kg"), tip.get("recommendation"));
+        assertTrue(tip.get("recommendation").contains("4 viajes"), tip.get("recommendation"));
+    }
+
+    @Test
+    @DisplayName("HU09 - La recomendacion cambia segun el medio mas usado y los viajes registrados")
+    void dashboardRecommendationDependsOnProfile() {
+        assertTrue(AiRouteAdvisorService.heuristicRecommendation(0, 0, 0, null).contains("primer viaje"));
+        assertTrue(AiRouteAdvisorService.heuristicRecommendation(5, 20, 1.2, "CAR_SOLO").contains("en auto"));
+        assertTrue(AiRouteAdvisorService.heuristicRecommendation(3, 6, 1.0, "WALKING").contains("bicicleta"));
+    }
+}

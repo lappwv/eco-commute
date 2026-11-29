@@ -9,7 +9,7 @@
 > - **Documentación OpenAPI 3.0 / Swagger UI (35 operaciones: 34 bajo `/api/v1` + `/health`):** [https://ecocommute-backend-a14m.onrender.com/swagger-ui.html](https://ecocommute-backend-a14m.onrender.com/swagger-ui.html)
 > - **Tablero de Gestión (GitHub Projects):** [https://github.com/users/lappwv/projects/1](https://github.com/users/lappwv/projects/1)
 
-EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad urbana sostenible en Lima Metropolitana, alineada con el **ODS 11 (Meta 11.2: Proporcionar acceso a sistemas de transporte seguros, asequibles, accesibles y sostenibles para todos)** mediante planificación de rutas ecoeficientes con **OSRM**, cuantificación de CO₂ evitado, gamificación con EcoPuntos, medallas, retos comunitarios, catálogo de recompensas, rankings por distrito y recomendaciones inteligentes explicadas con **Google Gemini (`gemini-flash-latest`)**.
+EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad urbana sostenible en Lima Metropolitana, alineada con el **ODS 11 (Meta 11.2: Proporcionar acceso a sistemas de transporte seguros, asequibles, accesibles y sostenibles para todos)** mediante planificación de rutas ecoeficientes con **OSRM**, cuantificación de CO₂ evitado, gamificación con EcoPuntos, medallas, retos comunitarios, catálogo de recompensas, rankings por distrito y recomendaciones inteligentes explicadas con **Google Gemini (`gemini-2.5-flash`)**.
 
 ---
 
@@ -39,7 +39,7 @@ EcoCommute es una plataforma web full-stack orientada a incentivar la movilidad 
 
 - **Backend RESTful API (`backend/`):** Java 21 + Spring Boot 3.3.3 + Spring Security (JWT stateless + RBAC `@PreAuthorize`) + Spring Data JPA / Hibernate + Bean Validation + 35 operaciones documentadas en OpenAPI 3.0 / Swagger UI.
 - **Base de Datos (`database/`):** PostgreSQL 16 en producción (Render Managed PostgreSQL) y H2 en memoria para la suite de 108 pruebas automatizadas. El perfil `prod` se activa solo cuando el entorno define `DB_HOST` o `SPRING_DATASOURCE_URL`; sin base configurada arranca el perfil `local` con H2 (la consola H2 queda apagada dentro del contenedor Docker).
-- **Servicios Externos:** Ruteo geoespacial con **OSRM** (con fallback geodésico Haversine) e inteligencia artificial generativa con **Google Gemini (`gemini-flash-latest`, configurable con `GEMINI_MODEL`)** y **OpenAI** como segunda opción, ambos con fallback heurístico determinista si no hay API key o el servicio falla.
+- **Servicios Externos:** Ruteo geoespacial con **OSRM** (con fallback geodésico Haversine) e inteligencia artificial generativa con **Google Gemini (`gemini-2.5-flash`, configurable con `GEMINI_MODEL`)** y **OpenAI** como segunda opción, ambos con fallback heurístico determinista si no hay API key o el servicio falla.
 - **Frontend:** Separado en el repositorio independiente [`lappwv/eco-commute-frontend`](https://github.com/lappwv/eco-commute-frontend) (copia inicial en [`paulollito29-sketch/eco-commute-frontend`](https://github.com/paulollito29-sketch/eco-commute-frontend)), desplegado en Vercel ([https://eco-commute-frontend.vercel.app/](https://eco-commute-frontend.vercel.app/)) y GitHub Pages ([https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/)).
 
 ---
@@ -78,7 +78,7 @@ cd backend
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` | Conexión a PostgreSQL; con `DB_HOST` se activa el perfil `prod` |
 | `JWT_SECRET` | Secreto de firma de los JWT (Render lo genera) |
 | `CORS_ALLOWED_ORIGINS` | Opcional. Por defecto: GitHub Pages, `eco-commute-frontend*.vercel.app` y localhost |
-| `GEMINI_API_KEY`, `GEMINI_MODEL` | IA con Gemini (por defecto `gemini-flash-latest`) |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | IA con Gemini (por defecto `gemini-2.5-flash`) |
 | `OPENAI_API_KEY` | IA con OpenAI como alternativa |
 
 ### 2. Credenciales de Demostración

@@ -13,6 +13,7 @@ import java.time.Clock;
 import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 @Service
@@ -121,6 +122,80 @@ public class AiRouteAdvisorService {
         );
 
         return baseInsight(selectedMode, calories, treesSavedFraction, fallbackTitle + "\n" + fallbackExplanation);
+    }
+
+    /** Recomendacion personalizada del dashboard (HU09): Gemini, luego OpenAI, luego heuristica con los datos del usuario. */
+    public Map<String, String> generateDashboardRecommendation(String firstName, double totalDistanceKm,
+                                                               double totalCo2SavedKg, int totalTrips,
+                                                               Map<String, Long> tripsByMode) {
+        String topMode = tripsByMode == null || tripsByMode.isEmpty() ? null
+                : tripsByMode.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+        String prompt = String.format(
+                "Actua como el asesor de movilidad sostenible de EcoCommute en Lima (ODS 11). " +
+                "Datos reales del usuario %s: %d viajes registrados, %.1f km recorridos, %.2f kg de CO2 evitados, medio mas usado: %s. " +
+                "Usa solo estos datos, no inventes cifras ni lugares. " +
+                "Responde en espanol con UNA recomendacion concreta de maximo dos oraciones para reducir mas su huella de carbono.",
+                firstName, totalTrips, totalDistanceKm, totalCo2SavedKg, topMode == null ? "ninguno aun" : topMode);
+
+        String title = "Corredor Verde Optimizado con IA";
+        if (geminiApiKey != null && !geminiApiKey.isBlank()) {
+            try {
+                String text = requestGeminiInsight(prompt);
+                if (text != null && !text.isBlank()) {
+                    return Map.of("title", title, "recommendation", text.trim(), "advisor", "Google Gemini (" + geminiModel + ")");
+                }
+            } catch (Exception e) {
+                log.warn("Gemini API call failed for dashboard recommendation: {}", e.getMessage());
+            }
+        }
+        if (openAiApiKey != null && !openAiApiKey.isBlank()) {
+            try {
+                String text = requestOpenAiText(prompt);
+                if (text != null && !text.isBlank()) {
+                    return Map.of("title", title, "recommendation", text.trim(), "advisor", "OpenAI (gpt-4o-mini)");
+                }
+            } catch (Exception e) {
+                log.warn("OpenAI API call failed for dashboard recommendation: {}", e.getMessage());
+            }
+        }
+        return Map.of("title", title,
+                "recommendation", heuristicRecommendation(totalTrips, totalDistanceKm, totalCo2SavedKg, topMode),
+                "advisor", "Asesor heuristico EcoCommute");
+    }
+
+    static String heuristicRecommendation(int totalTrips, double totalDistanceKm, double totalCo2SavedKg, String topMode) {
+        if (totalTrips == 0) {
+            return "Registra tu primer viaje en bicicleta o caminando: un trayecto de 5 km evita cerca de 0.85 kg de CO2 frente al auto y te da tus primeros EcoPuntos.";
+        }
+        if ("CAR_SOLO".equals(topMode)) {
+            return String.format(Locale.ROOT, "La mayoria de tus %d viajes fueron en auto. Cambiar uno corto por semana a bicicleta o caminata sumaria ahorro de CO2 a los %.2f kg que ya evitaste.",
+                    totalTrips, totalCo2SavedKg);
+        }
+        if ("WALKING".equals(topMode)) {
+            return String.format(Locale.ROOT, "Llevas %.1f km caminando y %.2f kg de CO2 evitados. Para trayectos de mas de 3 km prueba la bicicleta: llegas antes y ganas el triple de EcoPuntos.",
+                    totalDistanceKm, totalCo2SavedKg);
+        }
+        return String.format(Locale.ROOT, "Ya evitaste %.2f kg de CO2 en %d viajes (%.1f km). Mantener tu racha diaria en horas valle te da hasta 50%% mas de EcoPuntos por viaje.",
+                totalCo2SavedKg, totalTrips, totalDistanceKm);
+    }
+
+    private String requestOpenAiText(String prompt) {
+        Map<String, Object> requestBody = Map.of(
+                "model", "gpt-4o-mini",
+                "messages", List.of(
+                        Map.of("role", "system", "content", "Eres un asesor de movilidad sostenible claro y breve."),
+                        Map.of("role", "user", "content", prompt)
+                ),
+                "temperature", 0.6
+        );
+        Map response = restClient.post()
+                .uri("https://api.openai.com/v1/chat/completions")
+                .header("Authorization", "Bearer " + openAiApiKey)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(requestBody)
+                .retrieve()
+                .body(Map.class);
+        return extractOpenAiText(response);
     }
 
     private String requestGeminiInsight(String prompt) {
