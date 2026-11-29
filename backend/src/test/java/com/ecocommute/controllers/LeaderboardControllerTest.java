@@ -105,4 +105,38 @@ class LeaderboardControllerTest {
                 .andExpect(jsonPath("$.code").value("BAD_REQUEST"))
                 .andExpect(jsonPath("$.message", containsString("no puede superar los 80 caracteres")));
     }
+
+    @Test
+    @DisplayName("HU08: Ranking distrital retorna lista ordenada desde /districts")
+    void testGetDistrictRanking() throws Exception {
+        mockMvc.perform(get("/api/v1/leaderboard/districts")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$", not(empty())))
+                .andExpect(jsonPath("$[0].rank").value(1));
+    }
+
+    @Test
+    @DisplayName("HU08: Resumen distrital retorna conteo y lista de distritos activos")
+    void testGetDistrictsSummary() throws Exception {
+        mockMvc.perform(get("/api/v1/leaderboard/districts/summary")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.activeDistrictsCount", greaterThan(0)))
+                .andExpect(jsonPath("$.activeDistricts").isArray())
+                .andExpect(jsonPath("$.totalRankedUsers", greaterThan(0)));
+    }
+
+    @Test
+    @DisplayName("HU06/HU08: Ranking de usuarios por puntos desde /users")
+    void testGetUsersRankingByPoints() throws Exception {
+        mockMvc.perform(get("/api/v1/leaderboard/users")
+                        .contentType(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$", not(empty())))
+                .andExpect(jsonPath("$[0].rank").value(1))
+                .andExpect(jsonPath("$[0].currentPoints").exists());
+    }
 }
