@@ -1,9 +1,10 @@
 # EcoCommute — Movilidad Urbana Sostenible en Lima (Trabajo Final)
 
-> ### 🌐 Enlaces Oficiales de Despliegue en Producción
-> - **Web Application SPA (Angular 18 + Angular Material + Leaflet):** [https://lappwv.github.io/eco-commute/app/](https://lappwv.github.io/eco-commute/app/) · Mirror en Vercel: [https://eco-commute-frontend.vercel.app/app/](https://eco-commute-frontend.vercel.app/app/)
-> - **Landing Page Pública (`es_419` / `en_US`):** [https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/) · Mirror en Vercel: [https://eco-commute-frontend.vercel.app/](https://eco-commute-frontend.vercel.app/)
-> - **Repositorio Frontend Dedicado (Angular 18 + Landing Page):** [https://github.com/paulollito29-sketch/eco-commute-frontend](https://github.com/paulollito29-sketch/eco-commute-frontend)
+> ### 🌐 Enlaces Oficiales de Despliegue y Repositorios (Arquitectura Separada)
+> - **Repositorio Backend (Spring Boot 3.3.3 + PostgreSQL 16):** [https://github.com/lappwv/eco-commute](https://github.com/lappwv/eco-commute)
+> - **Repositorio Frontend (Angular 18 + Angular Material + Landing):** [https://github.com/lappwv/eco-commute-frontend](https://github.com/lappwv/eco-commute-frontend) · ([`paulollito29-sketch/eco-commute-frontend`](https://github.com/paulollito29-sketch/eco-commute-frontend))
+> - **Web Application SPA en Producción:** [https://lappwv.github.io/eco-commute/app/](https://lappwv.github.io/eco-commute/app/) · Mirror Vercel: [https://eco-commute-frontend.vercel.app/app/](https://eco-commute-frontend.vercel.app/app/)
+> - **Landing Page Pública (`es_419` / `en_US`):** [https://lappwv.github.io/eco-commute/](https://lappwv.github.io/eco-commute/) · Mirror Vercel: [https://eco-commute-frontend.vercel.app/](https://eco-commute-frontend.vercel.app/)
 > - **API Backend en Render (Health Check):** [https://ecocommute-backend-a14m.onrender.com/health](https://ecocommute-backend-a14m.onrender.com/health)
 > - **Documentación OpenAPI 3.0 / Swagger UI (34 Endpoints Activos):** [https://ecocommute-backend-a14m.onrender.com/swagger-ui.html](https://ecocommute-backend-a14m.onrender.com/swagger-ui.html)
 > - **Tablero de Gestión (GitHub Projects):** [https://github.com/users/lappwv/projects/1](https://github.com/users/lappwv/projects/1)
