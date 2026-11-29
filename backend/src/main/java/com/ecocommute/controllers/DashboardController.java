@@ -3,6 +3,7 @@ package com.ecocommute.controllers;
 import com.ecocommute.dto.CommunityImpactDTO;
 import com.ecocommute.dto.DashboardSummaryDTO;
 import com.ecocommute.entities.User;
+import com.ecocommute.services.AiRouteAdvisorService;
 import com.ecocommute.services.DashboardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -20,9 +21,11 @@ import java.util.Map;
 public class DashboardController {
 
     private final DashboardService dashboardService;
+    private final AiRouteAdvisorService aiRouteAdvisorService;
 
-    public DashboardController(DashboardService dashboardService) {
+    public DashboardController(DashboardService dashboardService, AiRouteAdvisorService aiRouteAdvisorService) {
         this.dashboardService = dashboardService;
+        this.aiRouteAdvisorService = aiRouteAdvisorService;
     }
 
     @GetMapping("/summary")
@@ -43,15 +46,17 @@ public class DashboardController {
 
     @GetMapping("/recommendations")
     @Operation(
-            summary = "HU09 - Recomendaciones ecológicas con Google Gemini e IA fallback",
-            description = "HU09: Sugerencias ecológicas inteligentes para optimizar los traslados urbanos y reducir la huella de carbono."
+            summary = "HU09 - Recomendacion personalizada con Google Gemini (respaldo OpenAI y heuristico)",
+            description = "HU09: Genera una recomendacion a partir de los viajes, km, CO2 evitado y medio mas usado del usuario. Usa Google Gemini si hay GEMINI_API_KEY, luego OpenAI, y si no hay IA disponible aplica reglas heuristicas con los mismos datos."
     )
-    public ResponseEntity<Map<String, Object>> getRecommendations(@AuthenticationPrincipal User user) {
-        return ResponseEntity.ok(Map.of(
-                "title", "Corredor Verde Optimizado con IA",
-                "recommendation", "Prioriza viajes en bicicleta o caminata en horas valle para maximizar el ahorro de CO2 y ganar bonos de puntos verdes.",
-                "advisor", "Google Gemini / Heuristic Advisor"
-        ));
+    public ResponseEntity<Map<String, String>> getRecommendations(@AuthenticationPrincipal User user) {
+        if (user == null) {
+            return ResponseEntity.status(401).build();
+        }
+        DashboardSummaryDTO summary = dashboardService.getUserDashboard(user.getId());
+        String firstName = summary.fullName() == null ? "" : summary.fullName().split(" ")[0];
+        return ResponseEntity.ok(aiRouteAdvisorService.generateDashboardRecommendation(
+                firstName, summary.totalDistanceKm(), summary.totalCo2SavedKg(), summary.totalTrips(), summary.tripsByMode()));
     }
 
     @GetMapping("/community-impact")
