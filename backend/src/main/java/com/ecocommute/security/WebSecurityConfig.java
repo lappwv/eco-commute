@@ -1,5 +1,6 @@
 package com.ecocommute.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -27,6 +28,9 @@ public class WebSecurityConfig {
 
     private final JwtRequestFilter filter;
     private final JwtAuthenticationEntryPoint entryPoint;
+
+    @Value("${app.cors.allowed-origins:https://lappwv.github.io,https://eco-commute-frontend*.vercel.app,http://localhost:[*]}")
+    private List<String> allowedOrigins;
 
     public WebSecurityConfig(JwtRequestFilter filter, JwtAuthenticationEntryPoint entryPoint) {
         this.filter = filter;
@@ -72,10 +76,11 @@ public class WebSecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOriginPatterns(List.of("*"));
+        configuration.setAllowedOriginPatterns(allowedOrigins);
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With", "Accept", "Origin"));
-        configuration.setAllowCredentials(true);
+        // El frontend envia el JWT en el header Authorization, no usa cookies.
+        configuration.setAllowCredentials(false);
         configuration.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

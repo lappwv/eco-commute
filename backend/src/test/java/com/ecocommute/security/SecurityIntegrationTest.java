@@ -150,4 +150,24 @@ class SecurityIntegrationTest {
                 .andExpect(jsonPath("$.token").isNotEmpty())
                 .andExpect(jsonPath("$.tokenType").value("Bearer"));
     }
+
+    @Test
+    @DisplayName("CORS permite el frontend oficial en GitHub Pages")
+    void testCorsAllowsOfficialFrontend() throws Exception {
+        mockMvc.perform(options("/api/v1/users/me")
+                        .header("Origin", "https://lappwv.github.io")
+                        .header("Access-Control-Request-Method", "GET"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Origin", "https://lappwv.github.io"));
+    }
+
+    @Test
+    @DisplayName("CORS rechaza origenes desconocidos")
+    void testCorsRejectsUnknownOrigin() throws Exception {
+        mockMvc.perform(options("/api/v1/users/me")
+                        .header("Origin", "https://evil.example")
+                        .header("Access-Control-Request-Method", "GET"))
+                .andExpect(status().isForbidden())
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+    }
 }
