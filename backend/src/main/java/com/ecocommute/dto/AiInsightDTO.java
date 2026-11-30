@@ -7,6 +7,7 @@ public record AiInsightDTO(
         String cyclingInfrastructureQuality,
         String healthBenefitSummary,
         double treesEquivalentFraction,
-        String ecoReasoning
+        String ecoReasoning,
+        String advisor
 ) {
 }

@@ -74,7 +74,7 @@ public class AiRouteAdvisorService {
             try {
                 String geminiText = requestGeminiInsight(prompt);
                 if (geminiText != null && !geminiText.isBlank()) {
-                    return baseInsight(selectedMode, calories, treesSavedFraction, geminiText.trim());
+                    return baseInsight(selectedMode, calories, treesSavedFraction, geminiText.trim(), "Gemini");
                 }
             } catch (Exception e) {
                 log.warn("Gemini API call failed, using the next available advisor: {}", e.getMessage());
@@ -102,7 +102,7 @@ public class AiRouteAdvisorService {
 
                 String aiText = extractOpenAiText(response);
                 if (aiText != null && !aiText.isBlank()) {
-                    return baseInsight(selectedMode, calories, treesSavedFraction, aiText.trim());
+                    return baseInsight(selectedMode, calories, treesSavedFraction, aiText.trim(), "OpenAI");
                 }
             } catch (Exception e) {
                 log.warn("OpenAI API call failed, using heuristic advisor: {}", e.getMessage());
@@ -121,7 +121,7 @@ public class AiRouteAdvisorService {
                 distanceKm, durationMinutes, scheduleNote, (co2SavedGrams / 1000.0)
         );
 
-        return baseInsight(selectedMode, calories, treesSavedFraction, fallbackTitle + "\n" + fallbackExplanation);
+        return baseInsight(selectedMode, calories, treesSavedFraction, fallbackTitle + "\n" + fallbackExplanation, "Heuristic fallback");
     }
 
     /** Recomendacion personalizada del dashboard (HU09): Gemini, luego OpenAI, luego heuristica con los datos del usuario. */
@@ -250,7 +250,7 @@ public class AiRouteAdvisorService {
     }
 
     private AiInsightDTO baseInsight(TransportMode selectedMode, int calories,
-                                     double treesSavedFraction, String ecoReasoning) {
+                                     double treesSavedFraction, String ecoReasoning, String advisor) {
         boolean activeMode = selectedMode == TransportMode.BICYCLE || selectedMode == TransportMode.WALKING;
         return new AiInsightDTO(
                 activeMode ? 95 : 65,
@@ -259,7 +259,8 @@ public class AiRouteAdvisorService {
                 selectedMode == TransportMode.BICYCLE ? "Óptima con ciclovías" : "N/A",
                 String.format("%d kcal quemadas", calories),
                 treesSavedFraction,
-                ecoReasoning);
+                ecoReasoning,
+                advisor);
     }
 }
 

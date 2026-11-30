@@ -76,7 +76,7 @@ class RoutingEngineServiceTest {
         when(aiAdvisorService.generateRouteInsight(anyDouble(), anyDouble(), anyDouble(), anyDouble(), any(),
                 anyDouble(), anyDouble(), anyInt(), anyBoolean()))
                 .thenReturn(new AiInsightDTO(95, 90, 65.0, "Óptima con ciclovías", "500 kcal quemadas", 0.05,
-                        "Ruta de prueba"));
+                        "Ruta de prueba", "Gemini"));
 
         RoutePlanResponseDTO response = routingEngineService.planRoutes(request, 1);
 
