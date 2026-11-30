@@ -29,7 +29,7 @@ public class AiRouteAdvisorService {
     @Value("${app.gemini.api-key:}")
     private String geminiApiKey;
 
-    @Value("${app.gemini.model:gemini-2.5-flash}")
+    @Value("${app.gemini.model:gemini-3.8-flash}")
     private String geminiModel;
 
     private final RestClient restClient;
@@ -200,13 +200,13 @@ public class AiRouteAdvisorService {
 
     private String requestGeminiInsight(String prompt) {
         Map<String, Object> requestBody = Map.of(
-                "contents", List.of(
-                        Map.of("parts", List.of(Map.of("text", prompt)))
-                )
+                "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
+                "generationConfig", Map.of("maxOutputTokens", 1024)
         );
 
         Map response = restClient.post()
-                .uri("https://generativelanguage.googleapis.com/v1beta/models/" + geminiModel + ":generateContent?key=" + geminiApiKey)
+                .uri("https://generativelanguage.googleapis.com/v1beta/models/" + geminiModel + ":generateContent")
+                .header("x-goog-api-key", geminiApiKey)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(requestBody)
                 .retrieve()
@@ -245,8 +245,17 @@ public class AiRouteAdvisorService {
             return null;
         }
 
-        Object text = part.get("text");
-        return text instanceof String value ? value : null;
+        StringBuilder result = new StringBuilder();
+        for (Object partValue : parts) {
+            if (!(partValue instanceof Map<?, ?> partMap)) continue;
+            if (Boolean.TRUE.equals(partMap.get("thought"))) continue;
+            Object text = partMap.get("text");
+            if (text instanceof String value && !value.isBlank()) {
+                if (!result.isEmpty()) result.append("\n");
+                result.append(value);
+            }
+        }
+        return result.isEmpty() ? null : result.toString();
     }
 
     private AiInsightDTO baseInsight(TransportMode selectedMode, int calories,
