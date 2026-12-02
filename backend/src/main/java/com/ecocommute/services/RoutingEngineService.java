@@ -8,6 +8,7 @@ import com.ecocommute.dto.RoutePlanResponseDTO;
 import com.ecocommute.entities.TransportMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -44,10 +45,28 @@ public class RoutingEngineService {
     private final AiRouteAdvisorService aiAdvisorService;
     private final RestClient restClient;
 
+    // Cada medio usa un servidor OSRM con su propio perfil (auto, bici, pie).
+    // router.project-osrm.org solo enruta en auto, por eso queda como respaldo.
+    @Value("${app.routing.osrm.car-url:https://routing.openstreetmap.de/routed-car}")
+    private String osrmCarUrl;
+
+    @Value("${app.routing.osrm.bike-url:https://routing.openstreetmap.de/routed-bike}")
+    private String osrmBikeUrl;
+
+    @Value("${app.routing.osrm.foot-url:https://routing.openstreetmap.de/routed-foot}")
+    private String osrmFootUrl;
+
+    @Value("${app.routing.osrm.fallback-url:https://router.project-osrm.org}")
+    private String osrmFallbackUrl;
+
     public RoutingEngineService(CarbonEmissionService carbonEmissionService,
                                 AiRouteAdvisorService aiAdvisorService) {
         this.carbonEmissionService = carbonEmissionService;
         this.aiAdvisorService = aiAdvisorService;
+        this.osrmCarUrl = "https://routing.openstreetmap.de/routed-car";
+        this.osrmBikeUrl = "https://routing.openstreetmap.de/routed-bike";
+        this.osrmFootUrl = "https://routing.openstreetmap.de/routed-foot";
+        this.osrmFallbackUrl = "https://router.project-osrm.org";
 
         SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(OSRM_CONNECT_TIMEOUT_MS);
@@ -63,7 +82,7 @@ public class RoutingEngineService {
         Coordinates destination = toCoordinates(request.destination());
         TransportMode targetMode = resolveTargetMode(request.selectedProfile());
 
-        List<OsrmRouteResult> drivingStreetRoutes = fetchOsrmStreetRoutes("driving", origin, destination, true);
+        List<OsrmRouteResult> drivingStreetRoutes = fetchModeRoutes(TransportMode.CAR_SOLO, origin, destination);
         OsrmRouteResult primaryDrivingRoute = firstOrFallback(
                 drivingStreetRoutes, () -> createGeometricFallback(origin, destination));
         double baselineStreetDistanceKm = primaryDrivingRoute.distanceKm();
@@ -71,8 +90,9 @@ public class RoutingEngineService {
 
         RouteOptionDTO baselineCar = buildBaselineCarOption(primaryDrivingRoute, baselineCo2);
 
-        List<OsrmRouteResult> activeModeRoutes = fetchOsrmStreetRoutes(
-                osrmProfileFor(targetMode), origin, destination, true);
+        List<OsrmRouteResult> activeModeRoutes = (targetMode == TransportMode.CAR_SOLO)
+                ? drivingStreetRoutes
+                : fetchModeRoutes(targetMode, origin, destination);
         OsrmRouteResult standardActiveRoute = firstOrFallback(activeModeRoutes, () -> primaryDrivingRoute);
         RouteOptionDTO standardOption = buildStandardProfileOption(targetMode, standardActiveRoute, baselineCo2, userStreakDays);
 
@@ -188,8 +208,38 @@ public class RoutingEngineService {
         };
     }
 
-    private String osrmProfileFor(TransportMode mode) {
-        return (mode == TransportMode.WALKING) ? "foot" : "driving";
+    /**
+     * Pide la ruta al servidor OSRM del medio. Si falla o no devuelve rutas,
+     * usa el servidor de respaldo (que solo conoce la red vial de autos).
+     */
+    private List<OsrmRouteResult> fetchModeRoutes(TransportMode mode, Coordinates origin, Coordinates destination) {
+        List<OsrmRouteResult> routes = fetchOsrmStreetRoutes(osrmBaseUrlFor(mode), "driving", origin, destination, true);
+        if (!routes.isEmpty() || isBlank(osrmFallbackUrl)) {
+            return routes;
+        }
+        log.info("OSRM sin respuesta para {}, usando servidor de respaldo", mode);
+        return fetchOsrmStreetRoutes(osrmFallbackUrl, fallbackProfileFor(mode), origin, destination, true);
+    }
+
+    String osrmBaseUrlFor(TransportMode mode) {
+        String url = switch (mode) {
+            case BICYCLE -> osrmBikeUrl;
+            case WALKING -> osrmFootUrl;
+            default -> osrmCarUrl;
+        };
+        return isBlank(url) ? osrmFallbackUrl : url;
+    }
+
+    private String fallbackProfileFor(TransportMode mode) {
+        return switch (mode) {
+            case BICYCLE -> "bike";
+            case WALKING -> "foot";
+            default -> "driving";
+        };
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.isBlank();
     }
 
     private String standardProfileTitle(TransportMode mode) {
@@ -223,12 +273,15 @@ public class RoutingEngineService {
         return routes.isEmpty() ? fallback.get() : routes.get(0);
     }
 
-    private List<OsrmRouteResult> fetchOsrmStreetRoutes(String profile, Coordinates origin, Coordinates destination,
-                                                        boolean requestAlternatives) {
+    private List<OsrmRouteResult> fetchOsrmStreetRoutes(String baseUrl, String profile, Coordinates origin,
+                                                        Coordinates destination, boolean requestAlternatives) {
+        if (isBlank(baseUrl)) {
+            return Collections.emptyList();
+        }
         String url = String.format(
                 Locale.US,
-                "https://router.project-osrm.org/route/v1/%s/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson&alternatives=%s",
-                profile, origin.lng(), origin.lat(), destination.lng(), destination.lat(),
+                "%s/route/v1/%s/%.6f,%.6f;%.6f,%.6f?overview=full&geometries=geojson&alternatives=%s",
+                baseUrl.replaceAll("/+$", ""), profile, origin.lng(), origin.lat(), destination.lng(), destination.lat(),
                 requestAlternatives ? "true" : "false"
         );
 

@@ -12,8 +12,12 @@ services:
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: "prod"
+      # gemini-2.5-flash esta deprecado; usar el modelo vigente (mismo default que application.yml).
       - key: GEMINI_MODEL
-        value: "gemini-2.5-flash"
+        value: "gemini-3.8-flash"
+      # La clave se carga a mano en el panel de Render (no se versiona).
+      - key: GEMINI_API_KEY
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: DB_HOST
