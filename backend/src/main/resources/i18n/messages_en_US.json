@@ -66,5 +66,6 @@
   "La racha requerida no puede ser negativa": "Required streak cannot be negative",
   "La unidad de la meta no debe superar 32 caracteres": "Goal unit must not exceed 32 characters",
   "Los puntos requeridos no pueden ser negativos": "Required points cannot be negative",
-  "Los viajes requeridos no pueden ser negativos": "Required trips cannot be negative"
+  "Los viajes requeridos no pueden ser negativos": "Required trips cannot be negative",
+  "Demasiados intentos fallidos. Espera unos minutos e intenta de nuevo": "Too many failed attempts. Wait a few minutes and try again"
 }

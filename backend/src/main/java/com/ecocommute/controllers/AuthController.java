@@ -5,6 +5,8 @@ import com.ecocommute.dto.LoginRequestDTO;
 import com.ecocommute.dto.RegisterRequestDTO;
 import com.ecocommute.dto.UserProfileDTO;
 import com.ecocommute.entities.User;
+import com.ecocommute.exception.InvalidCredentialsException;
+import com.ecocommute.security.LoginAttemptService;
 import com.ecocommute.services.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -21,9 +23,11 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final AuthService authService;
+    private final LoginAttemptService loginAttempts;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, LoginAttemptService loginAttempts) {
         this.authService = authService;
+        this.loginAttempts = loginAttempts;
     }
 
     @PostMapping("/auth/register")
@@ -44,10 +48,20 @@ public class AuthController {
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Credenciales válidas, devuelve JWT"),
             @ApiResponse(responseCode = "400", description = "Cuerpo o campos con formato inválido"),
-            @ApiResponse(responseCode = "401", description = "Credenciales inválidas (correo no existe o contraseña incorrecta)")
+            @ApiResponse(responseCode = "401", description = "Credenciales inválidas (correo no existe o contraseña incorrecta)"),
+            @ApiResponse(responseCode = "403", description = "La cuenta fue suspendida por un administrador"),
+            @ApiResponse(responseCode = "429", description = "Demasiados intentos fallidos con ese correo (5 en 15 minutos)")
     })
     public ResponseEntity<AuthResponseDTO> login(@Valid @RequestBody LoginRequestDTO request) {
-        return ResponseEntity.ok(authService.login(request));
+        loginAttempts.checkAllowed(request.email());
+        try {
+            AuthResponseDTO response = authService.login(request);
+            loginAttempts.reset(request.email());
+            return ResponseEntity.ok(response);
+        } catch (InvalidCredentialsException e) {
+            loginAttempts.recordFailure(request.email());
+            throw e;
+        }
     }
 
     @GetMapping("/users/me")
