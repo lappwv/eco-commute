@@ -201,7 +201,10 @@ public class AiRouteAdvisorService {
     private String requestGeminiInsight(String prompt) {
         Map<String, Object> requestBody = Map.of(
                 "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
-                "generationConfig", Map.of("maxOutputTokens", 1024)
+                "generationConfig", Map.of(
+                        "maxOutputTokens", 2048,
+                        "thinkingConfig", Map.of("thinkingLevel", "minimal")
+                )
         );
 
         Map response = restClient.post()
@@ -212,7 +215,12 @@ public class AiRouteAdvisorService {
                 .retrieve()
                 .body(Map.class);
 
-        return extractGeminiText(response);
+        String text = extractGeminiText(response);
+        if (text == null || text.isBlank()) {
+            log.warn("Gemini ({}) returned empty text (candidates={})", geminiModel,
+                    response != null ? response.get("candidates") : null);
+        }
+        return text;
     }
 
     String extractOpenAiText(Map response) {
