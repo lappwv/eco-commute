@@ -49,4 +49,12 @@ app:
   gemini:
     api-key: ${GEMINI_API_KEY:}
     model: ${GEMINI_MODEL:gemini-3.8-flash}
+  routing:
+    # Un servidor OSRM por medio de transporte (perfiles reales de auto, bici y pie).
+    # Si uno falla se usa fallback-url, que solo conoce la red vial de autos.
+    osrm:
+      car-url: ${OSRM_CAR_URL:https://routing.openstreetmap.de/routed-car}
+      bike-url: ${OSRM_BIKE_URL:https://routing.openstreetmap.de/routed-bike}
+      foot-url: ${OSRM_FOOT_URL:https://routing.openstreetmap.de/routed-foot}
+      fallback-url: ${OSRM_FALLBACK_URL:https://router.project-osrm.org}
   seed-demo-data: ${SEED_DEMO_DATA:true}
