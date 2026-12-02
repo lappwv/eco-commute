@@ -73,11 +73,11 @@ class AiRouteAdvisorServiceGeminiTest {
     }
 
     @Test
-    @DisplayName("HU09: Gemini 3.8 Flash con thinkingConfig minimal ignora bloques thought y extrae el texto final")
-    void gemini_thinkingPartsSkippedAndMinimalThinkingRequested() {
+    @DisplayName("HU09: Gemini con thinkingConfig low ignora bloques thought y extrae el texto final")
+    void gemini_thinkingPartsSkippedAndLowThinkingRequested() {
         server.expect(requestTo(org.hamcrest.Matchers.startsWith(GEMINI_URL_PREFIX)))
                 .andExpect(method(HttpMethod.POST))
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("\"thinkingLevel\":\"minimal\"")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("\"thinkingLevel\":\"low\"")))
                 .andRespond(withSuccess(
                         "{\"candidates\":[{\"content\":{\"parts\":[{\"thought\":true,\"text\":\"Razonamiento interno\"},{\"text\":\"Ruta verde ideal en Lima.\"}]}}]}",
                         MediaType.APPLICATION_JSON));

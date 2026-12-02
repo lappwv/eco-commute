@@ -202,8 +202,8 @@ public class AiRouteAdvisorService {
         Map<String, Object> requestBody = Map.of(
                 "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
                 "generationConfig", Map.of(
-                        "maxOutputTokens", 2048,
-                        "thinkingConfig", Map.of("thinkingLevel", "minimal")
+                        "maxOutputTokens", 4096,
+                        "thinkingConfig", Map.of("thinkingLevel", "low")
                 )
         );
 
