@@ -1,5 +1,6 @@
 package com.ecocommute.controllers;
 
+import com.ecocommute.exception.NotFoundException;
 import com.ecocommute.dto.TripRequestDTO;
 import com.ecocommute.dto.TripResponseDTO;
 import com.ecocommute.entities.Role;
@@ -95,7 +96,7 @@ public class TripController {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Autenticación requerida");
         }
         Trip trip = tripRepository.findById(tripId)
-                .orElseThrow(() -> new IllegalArgumentException("Viaje no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Viaje no encontrado"));
         boolean isOwner = trip.getUser() != null && user.getId().equals(trip.getUser().getId());
         boolean isAdmin = user.getRole() == Role.ROLE_ADMIN;
         if (!isOwner && !isAdmin) {

@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 public record RegisterRequestDTO(
         @NotBlank(message = "El correo es obligatorio")
-        @Email(message = "El correo debe tener un formato valido")
+        @Email(regexp = "^[^@ ]+@[^@ ]+[.][^@ .]{2,}$", message = "El correo debe tener un formato valido")
         String email,
 
         @NotBlank(message = "La contrasena es obligatoria")

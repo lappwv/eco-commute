@@ -1,5 +1,7 @@
 package com.ecocommute.services;
 
+import com.ecocommute.exception.NotFoundException;
+import com.ecocommute.exception.ConflictException;
 import com.ecocommute.dto.AdminKpisDTO;
 import com.ecocommute.dto.AdminUserUpdateRequestDTO;
 import com.ecocommute.dto.BadgeRequestDTO;
@@ -72,7 +74,7 @@ public class AdminService {
     @Transactional
     public User toggleUserStatus(String userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
         user.setActive(!user.isActive());
         return userRepository.save(user);
     }
@@ -80,7 +82,7 @@ public class AdminService {
     @Transactional
     public User updateUser(String userId, AdminUserUpdateRequestDTO request) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
         user.setFullName(request.fullName().trim());
         if (request.district() != null && !request.district().isBlank()) {
             user.setDistrict(request.district().trim());
@@ -95,7 +97,7 @@ public class AdminService {
     @Transactional
     public void deleteUser(String userId) {
         if (!userRepository.existsById(userId)) {
-            throw new IllegalArgumentException("Usuario no encontrado");
+            throw new NotFoundException("Usuario no encontrado");
         }
         userBadgeRepository.deleteByUserId(userId);
         redemptionRepository.deleteByUserId(userId);
@@ -118,7 +120,7 @@ public class AdminService {
     @Transactional
     public EmissionFactor updateEmissionFactor(Long id, double gramsCo2PerKm) {
         EmissionFactor factor = emissionFactorRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Factor no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Factor no encontrado"));
         factor.setGramsCo2PerKm(gramsCo2PerKm);
         return emissionFactorRepository.save(factor);
     }
@@ -126,7 +128,7 @@ public class AdminService {
     @Transactional
     public EmissionFactor createEmissionFactor(EmissionFactorRequestDTO request) {
         if (emissionFactorRepository.findAll().stream().anyMatch(f -> f.getTransportMode() == request.transportMode())) {
-            throw new IllegalArgumentException("Ya existe un factor para ese medio de transporte");
+            throw new ConflictException("Ya existe un factor para ese medio de transporte");
         }
         return emissionFactorRepository.save(toEmissionFactor(new EmissionFactor(), request));
     }
@@ -134,14 +136,14 @@ public class AdminService {
     @Transactional
     public EmissionFactor updateEmissionFactor(Long id, EmissionFactorRequestDTO request) {
         EmissionFactor factor = emissionFactorRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Factor no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Factor no encontrado"));
         return emissionFactorRepository.save(toEmissionFactor(factor, request));
     }
 
     @Transactional
     public void deleteEmissionFactor(Long id) {
         if (!emissionFactorRepository.existsById(id)) {
-            throw new IllegalArgumentException("Factor no encontrado");
+            throw new NotFoundException("Factor no encontrado");
         }
         emissionFactorRepository.deleteById(id);
     }
@@ -154,7 +156,7 @@ public class AdminService {
     @Transactional
     public Badge createBadge(BadgeRequestDTO request) {
         if (badgeRepository.findByCode(request.code().trim()).isPresent()) {
-            throw new IllegalArgumentException("Ya existe una insignia con ese codigo");
+            throw new ConflictException("Ya existe una insignia con ese codigo");
         }
         return badgeRepository.save(toBadge(new Badge(), request));
     }
@@ -162,17 +164,17 @@ public class AdminService {
     @Transactional
     public Badge updateBadge(Long id, BadgeRequestDTO request) {
         Badge badge = badgeRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Insignia no encontrada"));
+                .orElseThrow(() -> new NotFoundException("Insignia no encontrada"));
         badgeRepository.findByCode(request.code().trim())
                 .filter(existing -> !existing.getId().equals(id))
-                .ifPresent(existing -> { throw new IllegalArgumentException("Ya existe una insignia con ese codigo"); });
+                .ifPresent(existing -> { throw new ConflictException("Ya existe una insignia con ese codigo"); });
         return badgeRepository.save(toBadge(badge, request));
     }
 
     @Transactional
     public void deleteBadge(Long id) {
         if (!badgeRepository.existsById(id)) {
-            throw new IllegalArgumentException("Insignia no encontrada");
+            throw new NotFoundException("Insignia no encontrada");
         }
         userBadgeRepository.deleteByBadgeId(id);
         badgeRepository.deleteById(id);
@@ -186,7 +188,7 @@ public class AdminService {
     @Transactional
     public Reward createReward(RewardRequestDTO request) {
         if (rewardRepository.findByCode(request.code().trim()).isPresent()) {
-            throw new IllegalArgumentException("Ya existe una recompensa con ese codigo");
+            throw new ConflictException("Ya existe una recompensa con ese codigo");
         }
         return rewardRepository.save(toReward(new Reward(), request));
     }
@@ -194,17 +196,17 @@ public class AdminService {
     @Transactional
     public Reward updateReward(Long id, RewardRequestDTO request) {
         Reward reward = rewardRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Recompensa no encontrada"));
+                .orElseThrow(() -> new NotFoundException("Recompensa no encontrada"));
         rewardRepository.findByCode(request.code().trim())
                 .filter(existing -> !existing.getId().equals(id))
-                .ifPresent(existing -> { throw new IllegalArgumentException("Ya existe una recompensa con ese codigo"); });
+                .ifPresent(existing -> { throw new ConflictException("Ya existe una recompensa con ese codigo"); });
         return rewardRepository.save(toReward(reward, request));
     }
 
     @Transactional
     public void deleteReward(Long id) {
         if (!rewardRepository.existsById(id)) {
-            throw new IllegalArgumentException("Recompensa no encontrada");
+            throw new NotFoundException("Recompensa no encontrada");
         }
         redemptionRepository.deleteByRewardId(id);
         rewardRepository.deleteById(id);
@@ -224,7 +226,7 @@ public class AdminService {
     @Transactional
     public Challenge updateChallenge(Long id, ChallengeRequestDTO request) {
         Challenge challenge = challengeRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Reto no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Reto no encontrado"));
         validateChallengePeriod(request);
         return challengeRepository.save(toChallenge(challenge, request));
     }
@@ -232,7 +234,7 @@ public class AdminService {
     @Transactional
     public void deleteChallenge(Long id) {
         if (!challengeRepository.existsById(id)) {
-            throw new IllegalArgumentException("Reto no encontrado");
+            throw new NotFoundException("Reto no encontrado");
         }
         challengeRepository.deleteById(id);
     }

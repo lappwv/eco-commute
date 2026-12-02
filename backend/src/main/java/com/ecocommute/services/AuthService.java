@@ -1,5 +1,8 @@
 package com.ecocommute.services;
 
+import com.ecocommute.exception.NotFoundException;
+import com.ecocommute.exception.ConflictException;
+import com.ecocommute.exception.AccountSuspendedException;
 import com.ecocommute.dto.AuthResponseDTO;
 import com.ecocommute.dto.BadgeAwardDTO;
 import com.ecocommute.dto.GoogleLoginRequestDTO;
@@ -52,7 +55,7 @@ public class AuthService {
         String fullName = request.fullName();
 
         if (userRepository.existsByEmail(email.toLowerCase().trim())) {
-            throw new IllegalArgumentException("El correo ya se encuentra registrado");
+            throw new ConflictException("El correo ya se encuentra registrado");
         }
 
         User user = new User();
@@ -83,7 +86,7 @@ public class AuthService {
                 .orElseThrow(() -> new InvalidCredentialsException("Credenciales invalidas"));
 
         if (!user.isActive()) {
-            throw new IllegalStateException("Esta cuenta ha sido suspendida");
+            throw new AccountSuspendedException("Esta cuenta ha sido suspendida");
         }
 
         if (user.getPassword() == null || !passwordEncoder.matches(password, user.getPassword())) {
@@ -121,7 +124,7 @@ public class AuthService {
                 });
 
         if (!user.isActive()) {
-            throw new IllegalStateException("Esta cuenta ha sido suspendida");
+            throw new AccountSuspendedException("Esta cuenta ha sido suspendida");
         }
 
         if (user.getGoogleSub() == null) {
@@ -139,7 +142,7 @@ public class AuthService {
     @Transactional(readOnly = true)
     public UserProfileDTO getProfile(String userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
 
         UserStats stats = userStatsRepository.findByUserId(userId)
                 .orElseGet(() -> new UserStats(user));

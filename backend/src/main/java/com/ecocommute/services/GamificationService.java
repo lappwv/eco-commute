@@ -1,5 +1,6 @@
 package com.ecocommute.services;
 
+import com.ecocommute.exception.NotFoundException;
 import com.ecocommute.dto.BadgeAwardDTO;
 import com.ecocommute.entities.*;
 import com.ecocommute.repositories.*;
@@ -39,7 +40,7 @@ public class GamificationService {
     @Transactional
     public Trip recordTrip(String userId, Trip tripData) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
 
         double distanceKm = tripData.getDistanceKm();
         TransportMode mode = tripData.getTransportMode() != null ? tripData.getTransportMode() : TransportMode.BICYCLE;
@@ -114,7 +115,7 @@ public class GamificationService {
     @Transactional
     public Trip updateTrip(String tripId, Trip tripData) {
         Trip trip = tripRepository.findById(tripId)
-                .orElseThrow(() -> new IllegalArgumentException("Viaje no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Viaje no encontrado"));
 
         applyTripData(trip, tripData);
         calculateTripMetrics(trip);
@@ -126,7 +127,7 @@ public class GamificationService {
     @Transactional
     public void deleteTrip(String tripId) {
         Trip trip = tripRepository.findById(tripId)
-                .orElseThrow(() -> new IllegalArgumentException("Viaje no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Viaje no encontrado"));
 
         User user = trip.getUser();
         tripRepository.delete(trip);
