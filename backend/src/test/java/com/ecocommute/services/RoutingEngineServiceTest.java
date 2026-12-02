@@ -145,7 +145,7 @@ class RoutingEngineServiceTest {
     }
 
     @Test
-    @DisplayName("HU03: conserva alternativas y geometría de respaldo si OSRM no está disponible")
+    @DisplayName("HU03: sin OSRM estima distancias pero no inventa trazados en linea recta")
     void testPlanRoutesWithOsrmUnavailable() {
         RestClient restClient = (RestClient) ReflectionTestUtils.getField(routingEngineService, "restClient");
         when(restClient.get().uri(anyString()).retrieve().body(Map.class))
@@ -162,8 +162,9 @@ class RoutingEngineServiceTest {
         assertTrue(response.baselineCarRoute().distanceKm() > 0);
         assertTrue(response.standardProfileRoute().durationMinutes() > 0);
         assertEquals(TransportMode.WALKING, response.aiGreenCorridorRoute().mode());
-        assertEquals(List.of(-12.0897, -77.0543), response.aiGreenCorridorRoute().pathCoordinates().getFirst());
-        assertEquals(List.of(-12.0965, -77.0285), response.aiGreenCorridorRoute().pathCoordinates().getLast());
+        assertTrue(response.baselineCarRoute().pathCoordinates().isEmpty());
+        assertTrue(response.standardProfileRoute().pathCoordinates().isEmpty());
+        assertTrue(response.aiGreenCorridorRoute().pathCoordinates().isEmpty());
         assertNull(response.aiGreenCorridorRoute().aiInsight());
         verifyNoInteractions(aiAdvisorService);
     }

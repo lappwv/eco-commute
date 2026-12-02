@@ -326,6 +326,7 @@ public class RoutingEngineService {
         return Collections.emptyList();
     }
 
+    /** Estima distancia y tiempo cuando ningun OSRM responde; sin trazado. */
     private OsrmRouteResult createGeometricFallback(Coordinates origin, Coordinates destination) {
         double dLat = Math.toRadians(destination.lat() - origin.lat());
         double dLon = Math.toRadians(destination.lng() - origin.lng());
@@ -337,13 +338,9 @@ public class RoutingEngineService {
         double streetDistance = straightDistance * STREET_NETWORK_DETOUR_FACTOR;
         int duration = (int) Math.round((streetDistance / AVERAGE_STREET_SPEED_KMH) * 60);
 
-        List<List<Double>> path = List.of(
-                List.of(origin.lat(), origin.lng()),
-                List.of((origin.lat() + destination.lat()) / 2, (origin.lng() + destination.lng()) / 2),
-                List.of(destination.lat(), destination.lng())
-        );
-
-        return new OsrmRouteResult(streetDistance, duration, path);
+        // Sin OSRM no hay trazado real por calles: se devuelve la ruta sin
+        // geometria para que el cliente avise en vez de dibujar una recta.
+        return new OsrmRouteResult(streetDistance, duration, List.of());
     }
 
     private RouteOptionDTO createRouteOption(
