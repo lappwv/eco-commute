@@ -1,5 +1,6 @@
 package com.ecocommute.services;
 
+import com.ecocommute.exception.NotFoundException;
 import com.ecocommute.entities.Redemption;
 import com.ecocommute.entities.Reward;
 import com.ecocommute.entities.User;
@@ -35,10 +36,10 @@ public class RewardService {
     @Transactional(isolation = Isolation.REPEATABLE_READ)
     public Redemption redeem(String userId, Long rewardId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
 
         Reward reward = rewardRepository.findById(rewardId)
-                .orElseThrow(() -> new IllegalArgumentException("Recompensa no encontrada"));
+                .orElseThrow(() -> new NotFoundException("Recompensa no encontrada"));
 
         if (!reward.isActive()) {
             throw new IllegalArgumentException("La recompensa no esta activa");

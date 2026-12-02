@@ -1,5 +1,6 @@
 package com.ecocommute.services;
 
+import com.ecocommute.exception.NotFoundException;
 import com.ecocommute.dto.CommunityImpactDTO;
 import com.ecocommute.dto.DashboardBadgeDTO;
 import com.ecocommute.dto.DashboardSummaryDTO;
@@ -44,7 +45,7 @@ public class DashboardService {
     @Transactional(readOnly = true)
     public DashboardSummaryDTO getUserDashboard(String userId) {
         User user = userRepository.findById(userId)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+                .orElseThrow(() -> new NotFoundException("Usuario no encontrado"));
 
         UserStats stats = userStatsRepository.findByUserId(userId)
                 .orElseGet(() -> new UserStats(user));
