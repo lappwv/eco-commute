@@ -41,6 +41,35 @@ public class GlobalExceptionHandler {
                 .body(ApiError.of("MALFORMED_JSON", messages.translate("El cuerpo de la solicitud no tiene un formato valido"), Map.of()));
     }
 
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ApiError> handleNotFound(NotFoundException exception) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(ApiError.of("NOT_FOUND", messages.translate(exception.getMessage()), Map.of()));
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ApiError> handleDuplicate(ConflictException exception) {
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(ApiError.of("CONFLICT", messages.translate(exception.getMessage()), Map.of()));
+    }
+
+    @ExceptionHandler(AccountSuspendedException.class)
+    public ResponseEntity<ApiError> handleSuspended(AccountSuspendedException exception) {
+        return ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(ApiError.of("ACCOUNT_SUSPENDED", messages.translate(exception.getMessage()), Map.of()));
+    }
+
+    @ExceptionHandler(TooManyAttemptsException.class)
+    public ResponseEntity<ApiError> handleTooManyAttempts(TooManyAttemptsException exception) {
+        return ResponseEntity
+                .status(HttpStatus.TOO_MANY_REQUESTS)
+                .header("Retry-After", String.valueOf(exception.getRetryAfterMinutes() * 60))
+                .body(ApiError.of("TOO_MANY_ATTEMPTS", messages.translate(exception.getMessage()), Map.of()));
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ApiError> handleBadRequest(IllegalArgumentException exception) {
         return ResponseEntity
