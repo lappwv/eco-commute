@@ -88,7 +88,7 @@ class AiRouteAdvisorServiceGeminiTest {
 
         server.verify();
         assertEquals("Ruta verde ideal en Lima.", insight.ecoReasoning());
-        assertEquals("Google Gemini (gemini-test-model)", insight.advisor());
+        assertEquals("Gemini", insight.advisor());
     }
 
     @Test
