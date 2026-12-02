@@ -118,11 +118,11 @@ class RewardControllerTest {
     }
 
     @Test
-    @DisplayName("Canjear una recompensa inexistente responde 400")
+    @DisplayName("Canjear una recompensa inexistente responde 404")
     void redeemNonExistentRewardIsRejected() throws Exception {
         mockMvc.perform(post("/api/v1/rewards/{id}/redeem", 999999L)
                         .header("Authorization", "Bearer " + testUserToken))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.code").value("BAD_REQUEST"));
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND"));
     }
 }

@@ -170,4 +170,57 @@ class SecurityIntegrationTest {
                 .andExpect(status().isForbidden())
                 .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
     }
+
+    @Test
+    @DisplayName("Registrar un correo existente responde 409 con mensaje claro")
+    void testDuplicateEmailReturns409() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"DEMO@ecocommute.org\",\"password\":\"Abcdefg1\",\"fullName\":\"Duplicado\"}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("CONFLICT"))
+                .andExpect(jsonPath("$.message").value("El correo ya se encuentra registrado"));
+    }
+
+    @Test
+    @DisplayName("Rechaza correos sin dominio completo (a@b)")
+    void testEmailWithoutDomainRejected() throws Exception {
+        mockMvc.perform(post("/api/v1/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"a@b\",\"password\":\"Abcdefg1\",\"fullName\":\"Sin dominio\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.details.email").value("El correo debe tener un formato valido"));
+    }
+
+    @Test
+    @DisplayName("Bloquea el login con 429 tras 5 intentos fallidos con el mismo correo")
+    void testLoginBlockedAfterFailedAttempts() throws Exception {
+        String body = "{\"email\":\"fuerza-bruta@ecocommute.org\",\"password\":\"Incorrecta1\"}";
+        for (int i = 0; i < 5; i++) {
+            mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isUnauthorized());
+        }
+        mockMvc.perform(post("/api/v1/auth/login").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isTooManyRequests())
+                .andExpect(header().exists("Retry-After"))
+                .andExpect(jsonPath("$.code").value("TOO_MANY_ATTEMPTS"));
+    }
+
+    @Test
+    @DisplayName("Una cuenta suspendida responde 403 al iniciar sesion")
+    void testSuspendedAccountReturns403() throws Exception {
+        User user = new User();
+        user.setEmail("suspendida-qa@ecocommute.org");
+        user.setFullName("Cuenta Suspendida");
+        user.setPassword(new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode("Abcdefg1"));
+        user.setRole(Role.ROLE_USER);
+        user.setActive(false);
+        userRepository.save(user);
+
+        mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"suspendida-qa@ecocommute.org\",\"password\":\"Abcdefg1\"}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.code").value("ACCOUNT_SUSPENDED"));
+    }
 }
