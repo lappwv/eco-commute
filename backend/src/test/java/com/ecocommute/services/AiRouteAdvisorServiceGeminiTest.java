@@ -20,6 +20,7 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withServiceUnavailable;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 class AiRouteAdvisorServiceGeminiTest {
@@ -89,6 +90,27 @@ class AiRouteAdvisorServiceGeminiTest {
         server.verify();
         assertEquals("Ruta verde ideal en Lima.", insight.ecoReasoning());
         assertEquals("Gemini", insight.advisor());
+    }
+
+    @Test
+    @DisplayName("HU09: Modelo primario Gemini responde 503 -> cambia automáticamente al modelo Gemini de respaldo")
+    void gemini_primary503_fallsBackToSecondaryGeminiModel() {
+        ReflectionTestUtils.setField(advisor, "geminiFallbackModels", "gemini-3.5-flash-lite,gemini-3.1-flash-lite");
+
+        server.expect(requestTo(org.hamcrest.Matchers.startsWith(GEMINI_URL_PREFIX)))
+                .andRespond(withServiceUnavailable());
+        server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"))
+                .andExpect(method(HttpMethod.POST))
+                .andRespond(withSuccess(
+                        "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Cambia un viaje en auto por bicicleta esta semana.\"}]}}]}",
+                        MediaType.APPLICATION_JSON));
+
+        var rec = advisor.generateDashboardRecommendation(
+                "Elena", 25.0, 4.77, 10, java.util.Map.of("CAR_SOLO", 6L, "BICYCLE", 4L));
+
+        server.verify();
+        assertEquals("Google Gemini (gemini-3.5-flash-lite)", rec.get("advisor"));
+        assertEquals("Cambia un viaje en auto por bicicleta esta semana.", rec.get("recommendation"));
     }
 
     @Test

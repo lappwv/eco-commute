@@ -12,9 +12,12 @@ import org.springframework.web.client.RestClient;
 import java.time.Clock;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 public class AiRouteAdvisorService {
@@ -31,6 +34,11 @@ public class AiRouteAdvisorService {
 
     @Value("${app.gemini.model:gemini-3.8-flash}")
     private String geminiModel;
+
+    @Value("${app.gemini.fallback-models:gemini-3.5-flash-lite,gemini-3.1-flash-lite}")
+    private String geminiFallbackModels;
+
+    private record GeminiResult(String model, String text) {}
 
     private final RestClient restClient;
     private final Clock clock;
@@ -71,13 +79,9 @@ public class AiRouteAdvisorService {
         );
 
         if (geminiApiKey != null && !geminiApiKey.isBlank()) {
-            try {
-                String geminiText = requestGeminiInsight(prompt);
-                if (geminiText != null && !geminiText.isBlank()) {
-                    return baseInsight(selectedMode, calories, treesSavedFraction, geminiText.trim(), "Gemini");
-                }
-            } catch (Exception e) {
-                log.warn("Gemini API call failed, using the next available advisor: {}", e.getMessage());
+            GeminiResult geminiResult = requestGeminiInsight(prompt);
+            if (geminiResult != null && !geminiResult.text().isBlank()) {
+                return baseInsight(selectedMode, calories, treesSavedFraction, geminiResult.text().trim(), "Gemini");
             }
         }
 
@@ -139,13 +143,9 @@ public class AiRouteAdvisorService {
 
         String title = "Corredor Verde Optimizado con IA";
         if (geminiApiKey != null && !geminiApiKey.isBlank()) {
-            try {
-                String text = requestGeminiInsight(prompt);
-                if (text != null && !text.isBlank()) {
-                    return Map.of("title", title, "recommendation", text.trim(), "advisor", "Google Gemini (" + geminiModel + ")");
-                }
-            } catch (Exception e) {
-                log.warn("Gemini API call failed for dashboard recommendation: {}", e.getMessage());
+            GeminiResult result = requestGeminiInsight(prompt);
+            if (result != null && !result.text().isBlank()) {
+                return Map.of("title", title, "recommendation", result.text().trim(), "advisor", "Google Gemini (" + result.model() + ")");
             }
         }
         if (openAiApiKey != null && !openAiApiKey.isBlank()) {
@@ -198,7 +198,23 @@ public class AiRouteAdvisorService {
         return extractOpenAiText(response);
     }
 
-    private String requestGeminiInsight(String prompt) {
+    private List<String> candidateGeminiModels() {
+        Set<String> models = new LinkedHashSet<>();
+        if (geminiModel != null && !geminiModel.isBlank()) {
+            models.add(geminiModel.trim());
+        }
+        if (geminiFallbackModels != null && !geminiFallbackModels.isBlank()) {
+            for (String candidate : geminiFallbackModels.split(",")) {
+                String trimmed = candidate.trim();
+                if (!trimmed.isEmpty()) {
+                    models.add(trimmed);
+                }
+            }
+        }
+        return new ArrayList<>(models);
+    }
+
+    private GeminiResult requestGeminiInsight(String prompt) {
         Map<String, Object> requestBody = Map.of(
                 "contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))),
                 "generationConfig", Map.of(
@@ -207,20 +223,27 @@ public class AiRouteAdvisorService {
                 )
         );
 
-        Map response = restClient.post()
-                .uri("https://generativelanguage.googleapis.com/v1beta/models/" + geminiModel + ":generateContent")
-                .header("x-goog-api-key", geminiApiKey)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(requestBody)
-                .retrieve()
-                .body(Map.class);
+        for (String model : candidateGeminiModels()) {
+            try {
+                Map response = restClient.post()
+                        .uri("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent")
+                        .header("x-goog-api-key", geminiApiKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body(requestBody)
+                        .retrieve()
+                        .body(Map.class);
 
-        String text = extractGeminiText(response);
-        if (text == null || text.isBlank()) {
-            log.warn("Gemini ({}) returned empty text (candidates={})", geminiModel,
-                    response != null ? response.get("candidates") : null);
+                String text = extractGeminiText(response);
+                if (text != null && !text.isBlank()) {
+                    return new GeminiResult(model, text);
+                }
+                log.warn("Gemini ({}) returned empty text (candidates={})", model,
+                        response != null ? response.get("candidates") : null);
+            } catch (Exception e) {
+                log.warn("Gemini model {} failed, trying next available model: {}", model, e.getMessage());
+            }
         }
-        return text;
+        return null;
     }
 
     String extractOpenAiText(Map response) {
