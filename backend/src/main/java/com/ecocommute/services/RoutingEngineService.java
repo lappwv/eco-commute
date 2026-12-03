@@ -18,6 +18,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class RoutingEngineService {
@@ -40,6 +42,12 @@ public class RoutingEngineService {
     private static final double EARTH_RADIUS_KM = 6371.0;
     private static final double STREET_NETWORK_DETOUR_FACTOR = 1.35;
     private static final double AVERAGE_STREET_SPEED_KMH = 35.0;
+
+    private static final int MAX_PLAN_CACHE_ENTRIES = 128;
+    private static final long PLAN_CACHE_TTL_MS = 10 * 60 * 1000L;
+
+    // ponytail: bounded in-memory route cache for single-instance Render deployment; upgrade to Redis if scaled horizontally.
+    private final Map<String, CachedPlan> planCache = new ConcurrentHashMap<>();
 
     private final CarbonEmissionService carbonEmissionService;
     private final AiRouteAdvisorService aiAdvisorService;
@@ -81,8 +89,28 @@ public class RoutingEngineService {
         Coordinates origin = toCoordinates(request.origin());
         Coordinates destination = toCoordinates(request.destination());
         TransportMode targetMode = resolveTargetMode(request.selectedProfile());
+        boolean enableAi = !Boolean.FALSE.equals(request.enableAiOptimization());
 
-        List<OsrmRouteResult> drivingStreetRoutes = fetchModeRoutes(TransportMode.CAR_SOLO, origin, destination);
+        String cacheKey = buildPlanCacheKey(origin, destination, targetMode, enableAi, userStreakDays);
+        CachedPlan cached = planCache.get(cacheKey);
+        if (cached != null && !cached.isExpired()) {
+            return cached.response();
+        }
+
+        List<OsrmRouteResult> drivingStreetRoutes;
+        List<OsrmRouteResult> activeModeRoutes;
+        if (targetMode == TransportMode.CAR_SOLO) {
+            drivingStreetRoutes = fetchModeRoutes(TransportMode.CAR_SOLO, origin, destination);
+            activeModeRoutes = drivingStreetRoutes;
+        } else {
+            CompletableFuture<List<OsrmRouteResult>> carFuture = CompletableFuture.supplyAsync(
+                    () -> fetchModeRoutes(TransportMode.CAR_SOLO, origin, destination));
+            CompletableFuture<List<OsrmRouteResult>> modeFuture = CompletableFuture.supplyAsync(
+                    () -> fetchModeRoutes(targetMode, origin, destination));
+            drivingStreetRoutes = carFuture.join();
+            activeModeRoutes = modeFuture.join();
+        }
+
         OsrmRouteResult primaryDrivingRoute = firstOrFallback(
                 drivingStreetRoutes, () -> createGeometricFallback(origin, destination));
         double baselineStreetDistanceKm = primaryDrivingRoute.distanceKm();
@@ -90,18 +118,31 @@ public class RoutingEngineService {
 
         RouteOptionDTO baselineCar = buildBaselineCarOption(primaryDrivingRoute, baselineCo2);
 
-        List<OsrmRouteResult> activeModeRoutes = (targetMode == TransportMode.CAR_SOLO)
-                ? drivingStreetRoutes
-                : fetchModeRoutes(targetMode, origin, destination);
         OsrmRouteResult standardActiveRoute = firstOrFallback(activeModeRoutes, () -> primaryDrivingRoute);
         RouteOptionDTO standardOption = buildStandardProfileOption(targetMode, standardActiveRoute, baselineCo2, userStreakDays);
 
         OsrmRouteResult greenStreetRoute = pickGreenCorridorRoute(activeModeRoutes, drivingStreetRoutes, standardActiveRoute);
         RouteOptionDTO greenOption = buildGreenCorridorOption(
-                greenStreetRoute, targetMode, baselineCo2, origin, destination, userStreakDays,
-                !Boolean.FALSE.equals(request.enableAiOptimization()));
+                greenStreetRoute, targetMode, baselineCo2, origin, destination, userStreakDays, enableAi);
 
-        return new RoutePlanResponseDTO(baselineCar, standardOption, greenOption, RECOMMENDED_ROUTE_ID);
+        RoutePlanResponseDTO response = new RoutePlanResponseDTO(baselineCar, standardOption, greenOption, RECOMMENDED_ROUTE_ID);
+        if (!primaryDrivingRoute.pathCoordinates().isEmpty()) {
+            if (planCache.size() >= MAX_PLAN_CACHE_ENTRIES) {
+                planCache.clear();
+            }
+            planCache.put(cacheKey, new CachedPlan(response, System.currentTimeMillis() + PLAN_CACHE_TTL_MS));
+        }
+        return response;
+    }
+
+    private String buildPlanCacheKey(Coordinates origin, Coordinates destination, TransportMode targetMode,
+                                     boolean enableAi, int userStreakDays) {
+        return String.format(
+                Locale.US,
+                "%.4f,%.4f->%.4f,%.4f|%s|%s|%d",
+                origin.lat(), origin.lng(), destination.lat(), destination.lng(),
+                targetMode.name(), enableAi, userStreakDays
+        );
     }
 
     private RouteOptionDTO buildBaselineCarOption(OsrmRouteResult drivingRoute, double baselineCo2) {
@@ -373,5 +414,11 @@ public class RoutingEngineService {
     }
 
     private record OsrmRouteResult(double distanceKm, int durationMinutes, List<List<Double>> pathCoordinates) {
+    }
+
+    private record CachedPlan(RoutePlanResponseDTO response, long expiresAtMs) {
+        boolean isExpired() {
+            return System.currentTimeMillis() > expiresAtMs;
+        }
     }
 }
